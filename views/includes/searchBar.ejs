@@ -1,0 +1,34 @@
+<searchBar class="d-flex justify-content-center align-items-center">
+  <form
+    role="search"
+    method="post"
+    action="/search"
+    style="max-width: 420px"
+    class="d-flex gap-2 align-content-center justify-content-between border border-secondary px-3 rounded-5 mb-3"
+  >
+    <div class="d-flex align-content-center">
+      <i
+        class="fa-solid fa-magnifying-glass align-content-center text-secondary"
+      ></i>
+      <input
+        class="form-control border-0 shadow-none"
+        style="background-color: transparent !important"
+        type="search"
+        placeholder="Search for"
+        aria-label="Search"
+        name="searchedQuery"
+        required
+      />
+    </div>
+    <select
+      name="filter"
+      id="searchOptionSelection"
+      class="form-select w-auto border-0 shadow-none text-secondary"
+      style="background-color: transparent !important;"
+    >
+      <option value="paper">Paper</option>
+      <option value="teacher">Teacher</option>
+      <option value="subject">Subject</option>
+    </select>
+  </form>
+</searchBar>

@@ -1,0 +1,169 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div style="width: 300px" class="border p-1 rounded-3">
+      <h3>Edit <span style="color: red">paper</span></h3>
+      <form
+        method="post"
+        action="/image/edit"
+        class="needs-validation"
+        novalidate
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="id" value="<%= data._id %>" />
+        <input
+          type="hidden"
+          name="teacher"
+          value="<%= typeof teacherId !== 'undefined' ? teacherId : (data.teacher || '') %>"
+        />
+        <input
+          type="hidden"
+          name="subject"
+          value="<%= typeof subjectId !== 'undefined' ? subjectId : (data.subject || '') %>"
+        />
+        <div class="mb-2">
+          <label for="semester" class="form-check-label">Semester </label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="eg. 5"
+            id="semester"
+            name="semester"
+            min="1"
+            max="8"
+            value="<%= data.semester %>"
+            required
+          />
+          <div class="invalid-feedback">
+            Semester could be selected from ( 1 - 8 )
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-2">Exam type</div>
+          <input id="final" class="form-check-input" type="radio"
+          name="examType" value="final" <%= data.examType === 'final' ?
+          'checked' : '' %> required />
+          <label for="final" class="form-check-label"> Final </label>
+          &nbsp; <input id="mid" class="form-check-input" type="radio"
+          name="examType" value="mid" <%= data.examType === 'mid' ? 'checked' :
+          '' %> required />
+          <label for="mid" class="form-check-label"> Mid </label>
+        </div>
+
+        <div class="mb-2 mt-1">
+          <label class="form-label" for="examYear">Exam Year</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="eg. 2024"
+            id="examYear"
+            name="examYear"
+            value="<%= data.year %>"
+            min="2010"
+            required
+          />
+          <div class="invalid-feedback">
+            Year should be in ( 2010 - current year )
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-2">Paper pages</div>
+          <input type="radio" class="form-check-input" id="onePage" name="pages"
+          value="1" onclick="togglePages(1)" <%= (data && (data.pages == 1 ||
+          (typeof data.pages === 'undefined' && data.images &&
+          data.images.length == 1))) ? 'checked' : '' %> required />
+          <label for="onePage" class="form-check-label"> 1 page </label>
+          &nbsp; <input type="radio" class="form-check-input" id="twoPage"
+          name="pages" value="2" <%= (data && (data.pages == 2 || (typeof
+          data.pages === 'undefined' && data.images && data.images.length ==
+          2))) ? 'checked' : '' %> onclick="togglePages(2)" required />
+          <label for="twoPage" class="form-check-label"> 2 pages </label>
+        </div>
+
+        <!-- input boxes -->
+        <p class="m-0 mt-2 text-danger">Only JPG/JPEG allowed (max 5MB)</p>
+        <div class="d-flex align-items-center justify-content-between">
+          <!-- front image div  -->
+          <div>
+            <p style="margin: 0">Front side image</p>
+            <div class="d-flex justify-content-start mb-2 mt-2">
+              <input
+                type="file"
+                id="fileInput"
+                name="page1"
+                class="d-none"
+                accept="image/*"
+              />
+              <label
+                for="fileInput"
+                id="fileLabel"
+                class="border borderd-2 border-secondary rounded-3 d-flex justify-content-center align-items-center position-relative overflow-hidden"
+                style="width: 140px; height: 150px; cursor: pointer"
+              >
+                <span
+                  id="plusIcon"
+                  class="fs-1 text-secondary <%= data && data.images && data.images[0] ? 'd-none' : '' %>"
+                  >+</span
+                >
+
+                <img
+                  id="previewImage"
+                  src="<%= data && data.images && data.images[0] ? data.images[0].url : '' %>"
+                  class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover <%= data && data.images && data.images[0] ? '' : 'd-none' %>"
+                />
+              </label>
+            </div>
+          </div>
+          <!-- back image div  -->
+          <div>
+            <div
+              class="mb-2"
+              style="<%= data && (data.pages == 2 || (data.images && data.images.length == 2)) ? '' : 'display: none' %>"
+              id="page2Field"
+            >
+              <p style="margin: 0">Back side image</p>
+              <div class="d-flex justify-content-start mb-2 mt-2">
+                <input
+                  type="file"
+                  id="image2"
+                  name="page2"
+                  class="d-none"
+                  accept="image/*"
+                />
+                <label
+                  for="image2"
+                  id="fileLabel2"
+                  class="border borderd-2 border-secondary rounded-3 d-flex justify-content-center align-items-center position-relative overflow-hidden"
+                  style="width: 140px; height: 150px; cursor: pointer"
+                >
+                  <span
+                    id="plusIcon2"
+                    class="fs-1 text-secondary <%= data && data.images && data.images[1] ? 'd-none' : '' %>"
+                    >+</span
+                  >
+
+                  <img
+                    id="previewImage2"
+                    src="<%= data && data.images && data.images[1] ? data.images[1].url : '' %>"
+                    class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover <%= data && data.images && data.images[1] ? '' : 'd-none' %>"
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100 mt-2">Update</button>
+      </form>
+    </div>
+  </div>
+  <style>
+    .is-invalid-border {
+      border-color: #dc3545 !important;
+      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+  </style>
+  <script src="/js/showSecondImadeField.js"></script>
+</body>

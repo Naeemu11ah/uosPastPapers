@@ -1,0 +1,132 @@
+<% layout("/layout/boilerplate") %>
+<body>
+  <%- include("../includes/searchBar") %><% if (currentUser) {%>
+  <a
+    href="/subject/new/<%=teacher._id %>"
+    style="margin-bottom: 25px"
+    class="btn btn-danger position-fixed bottom-0 end-0 mb-5 me-3 text-white text-decoration-none z-3"
+    ><i class="fa-solid fa-plus"></i>
+  </a>
+  <% } %> <% if(subjects.length !== 0 ) {%>
+  <h2>Teachers's <span style="color: red"> Subjects</span></h2>
+  <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+    <% for (let subject of subjects) { %>
+    <div class="subjectCard">
+      <div class="d-flex justify-content-between align-items-center gap-4">
+        <a
+          href="/subject/<%= teacher._id %>/images?subjectId=<%= subject._id %>"
+          class="text-decoration-none text-dark d-flex align-content-center gap-1"
+        >
+          <span>
+            <i class="fa-solid fa-book"></i>
+          </span>
+          <span> <%= capitalize(subject.title) %> </span>
+        </a>
+        <!-- dropdown -->
+        <% if ( currentUser && ( isAdminUser || ( subject.participant &&
+        currentUser._id && ( (typeof subject.participant.equals === 'function'
+        && subject.participant.equals(currentUser._id)) ||
+        subject.participant.toString() === currentUser._id.toString() ) && ((new
+        Date() - new Date(subject.dateCreated)) / (1000 * 60 * 60) <= 30) ) ) )
+        { %>
+        <div class="dropdown">
+          <button
+            class="btn btn-sm btn-link text-danger p-0"
+            type="button"
+            id="cardMenuBtn-<%= subject._id %>"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i
+              class="fa-solid fa-ellipsis-vertical"
+              style="font-size: large"
+            ></i>
+          </button>
+          <ul
+            class="dropdown-menu dropdown-menu-end"
+            aria-labelledby="cardMenuBtn-<%= subject._id %>"
+          >
+            <li>
+              <a class="dropdown-item" href="/subject/<%= subject._id %>/edit"
+                >Edit</a
+              >
+            </li>
+            <li>
+              <button
+                class="dropdown-item delete-btn"
+                method="post"
+                type="button"
+                data-delete-url="/subject/<%= subject._id %>/delete?__method=DELETE"
+              >
+                Delete
+              </button>
+            </li>
+          </ul>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% } else{%>
+  <h2>Teachers's <span style="color: red"> Subjects</span></h2>
+  <div class="outermostDiv">
+    <div style="color: red" class="subjectCard px-5">
+      No subjects are listed yet!
+    </div>
+  </div>
+  <% } %>
+
+  <!-- Confirm delete modal -->
+  <div
+    class="modal fade"
+    id="confirmDeleteModal"
+    tabindex="-1"
+    aria-labelledby="confirmDeleteLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmDeleteLabel">Are you sure!</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body text-center">
+          If you delete this subject, related papers will be deleted as well.
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            No
+          </button>
+          <form method="post" id="confirmDeleteForm" class="d-inline">
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- for dropdown buttons -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".delete-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = this.dataset.deleteUrl;
+          var form = document.getElementById("confirmDeleteForm");
+          form.action = url;
+          var modalEl = document.getElementById("confirmDeleteModal");
+          var bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
+        });
+      });
+    });
+  </script>
+</body>

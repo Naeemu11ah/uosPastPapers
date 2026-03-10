@@ -1,0 +1,61 @@
+<%- layout("/layout/boilerplate") %>
+<div class="outermostDiv">
+  <div style="width: 300px" class="border p-1 rounded-3">
+    <h3>Add a <span style="color: red">Teacher</span></h3>
+    <br />
+    <form
+      class="needs-validation"
+      novalidate
+      action="/teacher/new"
+      method="post"
+    >
+      <div class="mb-2">
+        <label class="form-label" for="Teacher">Teacher Name </label>
+        <input
+          type="text"
+          id="Teacher"
+          class="form-control"
+          placeholder="eg. Naeemullah"
+          name="name"
+          required
+        />
+      </div>
+      <div class="mb-2">
+        <label class="form-label" for="Department">Department </label>
+        <input
+          type="text"
+          class="form-control"
+          id="Department"
+          placeholder="eg. Software engineering"
+          name="department"
+          minlength="3"
+          required
+        />
+        <div class="invalid-feedback">
+          You have to enter full name of department!
+        </div>
+      </div>
+      <input
+        id="male"
+        class="form-check-input"
+        type="radio"
+        name="gender"
+        value="male"
+        required
+      />
+      <label for="male" class="form-check-label"> Male </label>
+      &nbsp;
+      <input
+        id="female"
+        class="form-check-input"
+        type="radio"
+        name="gender"
+        value="female"
+        required
+      />
+      <label for="female" class="form-check-label"> Female </label>
+      <br /><br />
+      <button type="submit" class="btn btn-danger w-100">Add</button>
+    </form>
+  </div>
+</div>

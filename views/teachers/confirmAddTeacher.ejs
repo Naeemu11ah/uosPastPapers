@@ -1,0 +1,28 @@
+<%- layout("/layout/boilerplate") %>
+<div class="outermostDiv">
+  <div style="width: 600px" class="border p-2 rounded-3">
+    <h3>Duplicate teacher found!</h3>
+    <p>
+      A teacher with the same name already exists. Do you still want to add
+      another entry?
+    </p>
+    <div class="mb-3">
+      <strong>Existing teacher(s) with similar name:</strong>
+      <ul>
+        <% for (let t of existing) { %>
+        <li><%= t.name %> <% if (t.department) { %> - <%= t.department %><% } %></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <form action="/teacher/new" method="post" style="display:inline-block; margin-right:10px;">
+      <input type="hidden" name="name" value="<%= name %>" />
+      <input type="hidden" name="department" value="<%= department %>" />
+      <input type="hidden" name="gender" value="<%= gender %>" />
+      <input type="hidden" name="confirm" value="true" />
+      <button type="submit" class="btn btn-danger">Yes, add anyway</button>
+    </form>
+
+    <a href="/teacher/new" class="btn btn-secondary">No, go back</a>
+  </div>
+</div>

@@ -1,0 +1,481 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  flex: 1;
+}
+
+/* wrapper div to center content */
+.outermostDiv {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* navbar */
+nav {
+  margin-bottom: 10px;
+  padding: 10px 0 !important;
+  font-size: 17px;
+}
+
+/* light mode footer background */
+footer {
+  background-color: silver;
+}
+
+/* active link indicator */
+.nav-link.active {
+  border-bottom: 2px solid red !important;
+}
+
+/* contributions tab buttons */
+.tab-button {
+  border: none;
+  background-color: transparent;
+  font-size: 17px;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+.tab-button.active {
+  border-bottom: 2px solid red !important;
+}
+
+.fa-file-lines {
+  color: #fe424d;
+  font-size: xx-large;
+}
+
+/* cards */
+.card-body p {
+  margin: 0 !important;
+  font-size: 14px;
+}
+
+.card-img {
+  width: 100% !important;
+  height: 200px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  opacity: 1;
+}
+.card-img:hover {
+  opacity: 0.8;
+}
+
+/* offcanvas css */
+@media (max-width: 780px) {
+  .offcanvas.offcanvas-end {
+    width: 75vw;
+    max-width: 75vw;
+  }
+}
+
+.offcanvas-body {
+  overflow-y: auto;
+}
+
+.offcanvas_anchorTags {
+  border: none !important;
+  color: black !important;
+}
+
+.offcanvasIcon {
+  color: #404040;
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+/* flash alerts */
+.flash-alert {
+  width: 90%;
+  max-width: 300px;
+  margin: 10px auto;
+  white-space: normal;
+  word-break: break-word;
+}
+.flash-alert p {
+  margin: 0;
+}
+
+.subjectCard {
+  border: 1px solid #404040;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  color: #404040;
+}
+
+/* Privacy and Terms styles by AI*/
+.policy-container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  color: #222;
+  line-height: 1.6;
+}
+.policy-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+.policy-updated {
+  text-align: center;
+  color: #666;
+  margin-bottom: 18px;
+}
+.policy-body p {
+  text-align: justify;
+  margin-bottom: 12px;
+}
+.policy-body h2 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.policy-body ul {
+  margin-left: 1.2rem;
+  margin-bottom: 12px;
+}
+
+/* small helper to shift headings/paragraphs when needed */
+.shifted {
+  margin-left: 1.5rem;
+}
+
+@media (max-width: 780px) {
+  .policy-container {
+    margin: 18px;
+    padding: 14px;
+  }
+  .policy-title {
+    font-size: 20px;
+  }
+}
+
+/* global loader overlay */
+#loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 2000;
+}
+#loader-overlay .spinner-border {
+  width: 4rem;
+  height: 4rem;
+}
+#loader-overlay p {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Dark / light mode support
+   Default theme is dark. A `dark-mode` class is added to <body> when dark
+   mode is active. JavaScript will toggle the class and persist the choice in
+   localStorage.
+   All overrides are intentionally scoped to `body.dark-mode` so that the
+   default styling remains unchanged for light mode.
+   You can expand these selectors as you add new components.
+*/
+
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+/* navbar and offcanvas */
+body.dark-mode nav,
+body.dark-mode .offcanvas {
+  background-color: #1c1c1c !important;
+}
+
+body.dark-mode .offcanvas-header,
+body.dark-mode .offcanvas-title a {
+  background-color: #1c1c1c;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .navbar-brand,
+body.dark-mode .nav-link,
+body.dark-mode .offcanvas_anchorTags {
+  color: #e0e0e0 !important;
+}
+
+/* cards and panels */
+body.dark-mode .card,
+body.dark-mode .policy-container,
+body.dark-mode .subjectCard,
+body.dark-mode .flash-alert,
+body.dark-mode .offcanvas-body {
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}
+
+/* contributions tab buttons should stay light in dark mode */
+body.dark-mode .tab-button,
+body.dark-mode .tab-button.active {
+  color: #e0e0e0 !important;
+}
+
+/* if any icons appear on tab buttons, inherit light color */
+body.dark-mode .tab-button i {
+  color: inherit !important;
+}
+
+/* forms, inputs, alerts, etc. inherit text color automatically
+   and ensure standalone inputs/selects/textarea also obey dark mode */
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #555 !important;
+}
+
+/* icons that had a fixed color need to be lightened */
+body.dark-mode .offcanvasIcon,
+body.dark-mode .fa-ellipsis-vertical {
+  color: #ccc;
+}
+
+/* make search-bar inputs/select text bright when dark mode active */
+body.dark-mode searchBar input,
+body.dark-mode searchBar select {
+  color: #e0e0e0 !important;
+}
+
+/* ------------------------------------------------------------------
+   Dark-mode form field overrides
+   - always keep dark background during focus, value-entered, and autofill
+   - do **not** override bootstrap invalid styles (red borders)
+ ------------------------------------------------------------------ */
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode input:focus:not(.is-invalid),
+body.dark-mode select:focus:not(.is-invalid),
+body.dark-mode textarea:focus:not(.is-invalid),
+body.dark-mode .form-control:focus:not(.is-invalid),
+body.dark-mode .form-select:focus:not(.is-invalid) {
+  background-color: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #777 !important; /* only when not invalid */
+}
+
+body.dark-mode input:not(:placeholder-shown),
+body.dark-mode select:not(:placeholder-shown),
+body.dark-mode textarea:not(:placeholder-shown),
+body.dark-mode .form-control:not(:placeholder-shown),
+body.dark-mode .form-select:not(:placeholder-shown) {
+  background-color: #2a2a2a !important;
+}
+
+body.dark-mode input:-webkit-autofill,
+body.dark-mode input:-webkit-autofill:focus,
+body.dark-mode input:-webkit-autofill:hover,
+body.dark-mode input:-webkit-autofill:active,
+body.dark-mode textarea:-webkit-autofill,
+body.dark-mode textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
+          box-shadow: 0 0 0 30px #2a2a2a inset !important;
+  background-color: #2a2a2a !important;
+}
+
+/* oh yeah, search-bar still wants transparency in and out of dark mode */
+searchBar input,
+searchBar select {
+  background-color: transparent !important;
+}
+
+searchBar input:focus,
+searchBar select:focus,
+searchBar input:not(:placeholder-shown),
+searchBar select:not(:placeholder-shown) {
+  background-color: transparent !important;
+}
+
+searchBar input:-webkit-autofill,
+searchBar input:-webkit-autofill:focus,
+searchBar input:-webkit-autofill:hover,
+searchBar input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+          box-shadow: 0 0 0 30px transparent inset !important;
+  background-color: transparent !important;
+}
+
+/* ------------------------------------------------------------------
+   General fix: prevent Bootstrap from switching backgrounds to white
+   during focus/typing in any mode.  Keep whatever color was already set.
+ ------------------------------------------------------------------ */
+.form-control:focus,
+.form-select:focus,
+input:focus,
+textarea:focus {
+  background-color: inherit !important;
+}
+
+/* and make autofill behave too (otherwise Chrome paints yellow/white) */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 30px inherit inset !important;
+          box-shadow: 0 0 0 30px inherit inset !important;
+  background-color: inherit !important;
+}
+
+/* override some bootstrap utility classes that might force light backgrounds */
+body.dark-mode .bg-white,
+body.dark-mode .bg-light {
+  background-color: transparent !important;
+}
+/* comprehensive dark-mode input/select/textarea rules */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus,
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background-color: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #777 !important;
+}
+
+/* placeholder text should remain visible and subdued in dark mode */
+body.dark-mode input::placeholder,
+body.dark-mode select::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #aaa !important;
+  opacity: 1; /* ensure full opacity */
+}
+
+/* autofill adjustments to keep text readable */
+body.dark-mode input:-webkit-autofill,
+body.dark-mode input:-webkit-autofill:focus,
+body.dark-mode textarea:-webkit-autofill,
+body.dark-mode textarea:-webkit-autofill:focus,
+body.dark-mode select:-webkit-autofill,
+body.dark-mode select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e0e0e0 !important;
+  background-color: #2a2a2a !important;
+}
+/* ensure links inside alerts are visible */
+body.dark-mode .flash-alert a {
+  color: #aad;
+}
+
+/* borders in dark mode */
+body.dark-mode .border,
+body.dark-mode .border-secondary {
+  border-color: #666 !important;
+}
+
+body.dark-mode .subjectCard {
+  border-color: #666;
+}
+
+/* footer */
+body.dark-mode footer {
+  /* inline styles on the <footer> element should no longer win; enforce with !important */
+  background-color: #333 !important;
+  color: #e0e0e0;
+}
+
+/* links in footer stay blue even in dark mode */
+body.dark-mode footer a {
+  color: #0d6efd !important;
+}
+
+body.dark-mode footer a:hover {
+  color: #0a58ca !important;
+}
+
+body.dark-mode .text-black {
+  color: #e0e0e0 !important;
+}
+
+/* ensure bootstrap utility text-dark also becomes light in dark mode */
+body.dark-mode .text-dark {
+  color: #e0e0e0 !important;
+}
+
+/* icons inside subject cards should inherit the card's color */
+body.dark-mode .subjectCard i {
+  color: inherit !important;
+}
+
+body.dark-mode .text-decoration-none {
+  color: inherit;
+}
+
+/* onto the next section, you can add more overrides as needed */
+
+/* make the navbar toggler (hamburger) and offcanvas close button visible in dark mode */
+body.dark-mode .navbar-toggler-icon,
+body.dark-mode .btn-close {
+  filter: invert(1) brightness(2);
+}
+
+/* ensure list groups inside offcanvas follow dark theme */
+body.dark-mode .offcanvas .list-group,
+body.dark-mode .offcanvas .list-group-flush {
+  background-color: #1f1f1f;
+}
+
+body.dark-mode .offcanvas .list-group-item {
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}
+
+body.dark-mode .offcanvas .list-group-item.active {
+  background-color: #333 !important;
+  color: #fff;
+}
+
+/* offcanvas links already styled earlier but ensure they stay light */
+body.dark-mode .offcanvas_anchorTags {
+  color: #e0e0e0 !important;
+}
+
+/* theme toggle spin animation */
+.theme-toggle-spin {
+  animation: spin 0.5s ease-in-out;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+input {
+  background-color: transparent;
+}

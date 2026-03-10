@@ -1,0 +1,67 @@
+<% /* utility to mark the link whose href matches current path */ %> <% function
+isActive(prefix) { if (!currentPath) return ""; return
+currentPath.startsWith(prefix) ? "active" : ""; } %>
+
+<nav class="navbar navbar-expand-md bg-body-tertiary sticky-top">
+  <div class="container-fluid position-relative">
+    <a class="navbar-brand" href="/teacher"
+      ><i class="fa-solid fa-file-lines"></i><b>Papers</b></a
+    >
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#mobileMenu"
+      aria-controls="mobileMenu"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="position-absolute start-50 translate-middle-x d-none d-md-flex">
+      <div class="navbar-nav">
+        <a class="nav-link d-inline <%= isActive('/teacher') %>" href="/teacher"
+          >Home</a
+        >
+        <a class="nav-link d-inline <%= isActive('/course') %>" href="/course"
+          >Course</a
+        >
+        <a
+          class="nav-link d-inline <%= isActive('/contribute') %>"
+          href="/contribute"
+          >Contribute</a
+        >
+        <a class="nav-link d-inline <%= isActive('/user') %>" href="/user"
+          >Participants</a
+        >
+        <a class="nav-link d-inline <%= isActive('/about') %>" href="/about"
+          >About</a
+        >
+      </div>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="d-flex w-100 align-items-center justify-content-between">
+        <div></div>
+        <div class="ms-auto navbar-nav d-flex align-items-center">
+          <!-- theme toggle button -->
+          <button
+            id="theme-toggle"
+            class="btn btn-link nav-link p-0 me-2"
+            title="Toggle theme"
+          >
+            <i id="theme-icon" class="fa-solid"></i>
+          </button>
+
+          <% if (currentUser) { %> <% if (isAdminUser) { %>
+          <a class="nav-link" href="/signup">Create account</a>
+          <%}%>
+          <a class="nav-link fw-bold text-danger" href="/logout"> Logout </a>
+          <% } %> <% if (!currentUser) { %>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- Offcanvas & search bar -->
+<%- include("../includes/offcanvas") %>

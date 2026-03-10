@@ -1,0 +1,452 @@
+<% layout("/layout/boilerplate") %>
+<body>
+  <%- include("./includes/searchBar") %>
+  <h3>Results shown for <span style="color: red"><%=searchQuery %></span></h3>
+  <% if (results && results.length !== 0) { %>
+  <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+    <!-- results for teacher -->
+    <% if (filter === "teacher") { %> <% results.forEach(function(teacher) { %>
+    <a
+      href="/teacher/<%= teacher._id %>"
+      class="text-decoration-none text-black"
+    >
+      <div class="border rounded-4">
+        <img
+          src="<%= teacher.profilePic %>"
+          class="card-img-top card-img"
+          alt="teacher image"
+        />
+        <div class="card-body p-2">
+          <span class="me-2">
+            <b>
+              <% if (teacher.gender === "male") { %>
+              <span style="color: red">Sir </span>
+              <% } else { %>
+              <span style="color: red">Mam</span>
+              <% } %> <%= capitalize(teacher.name) %>
+            </b>
+          </span>
+          <p><%= capitalize(teacher.department) %></p>
+        </div>
+      </div>
+    </a>
+    <% }) %> <% } else if (filter === "subject") { %>
+    <!-- results for subject -->
+    <% results.forEach(function(subject) { %>
+    <div class="subjectCard px-3">
+      <div class="d-flex justify-content-between align-items-center gap-4">
+        <a
+          href="/subject/<%= subject.teacher._id %>/images?subjectId=<%= subject._id %>"
+          class="text-decoration-none text-dark"
+        >
+          <div class="d-flex align-content-center gap-1">
+            <span>
+              <i class="fa-solid fa-book"></i>
+            </span>
+            <div>
+              <%= capitalize(subject.title) %> by
+              <span style="color: red">
+                <% if(subject.teacher.gender === "male"){%>
+                <span>Sir</span>
+                <% } else{%>
+                <span>Mam</span>
+                <% } %> <%= capitalize(subject.teacher.name) %>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <% }) %> <% } else { %>
+    <!-- results for image -->
+    <% for (let subj of results) { const imgs = imagesBySubject[subj._id] || [];
+    for (let j = 0; j < imgs.length; j++) { const image = imgs[j]; %>
+    <div
+      class="border rounded-3 py-2 border-secondary px-2"
+      style="width: 320px"
+    >
+      <!--uploader and date-->
+      <div class="d-flex align-content-center justify-content-between mb-2">
+        <span>
+          <i class="fa-solid fa-upload fs-5" style="color: red"></i> by
+          <a
+            href="/user/<%= image.participant ? image.participant._id : '' %>"
+            style="text-decoration: none"
+          >
+            <%= image.participant ? capitalize(image.participant.name) : '' %>
+          </a>
+        </span>
+        <span class="float-end">
+          <%= image.dateCreated ? image.dateCreated.toLocaleString("en-GB",{day:
+          'numeric', month: 'short', year: 'numeric'}) : '' %>
+        </span>
+      </div>
+      <!--carousel-->
+      <% const imgsArr = (image.images || []).map(i => (typeof i === 'string' ?
+      i : (i && i.url) || '')); %> <% const validImgs = imgsArr.filter(u =>
+      typeof u === 'string' && u.trim() !== ''); %> <% if (validImgs.length > 1)
+      { %>
+      <div
+        id="carousel-<%= image._id %>"
+        class="carousel slide"
+        style="width: 300px; max-width: 100%"
+      >
+        <div class="carousel-indicators">
+          <% for (let k = 0; k < imgsArr.length; k++) { %>
+          <button
+            type="button"
+            data-bs-target="#carousel-<%= image._id %>"
+            data-bs-slide-to="<%= k %>"
+            class="<%= k === 0 ? 'active' : '' %>"
+            aria-current="<%= k === 0 ? 'true' : 'false' %>"
+            aria-label="Slide <%= k + 1 %>"
+          ></button>
+          <% } %>
+        </div>
+        <div class="carousel-inner">
+          <% for (let k = 0; k < validImgs.length; k++) { %>
+          <div class="carousel-item <%= k === 0 ? 'active' : '' %>">
+            <img
+              src="<%= validImgs[k] %>"
+              class="d-block w-100 viewer-trigger <%= validImgs.length <= 2 ? 'rounded-3' : '' %>"
+              data-src="<%= validImgs[k] %>"
+              alt="Image <%= k+1 %>"
+              style="
+                height: 300px;
+                width: 300px !important;
+                object-fit: cover;
+                object-position: center;
+              "
+            />
+          </div>
+          <% } %>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carousel-<%= image._id %>"
+          data-bs-slide="prev"
+        >
+          <span
+            class="fa-solid fa-chevron-left text-black fs-3"
+            aria-hidden="true"
+          ></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carousel-<%= image._id %>"
+          data-bs-slide="next"
+        >
+          <span
+            class="fa-solid fa-chevron-right text-black fs-3"
+            aria-hidden="true"
+          ></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <% } else { %>
+      <img
+        src="<%= validImgs[0] || '' %>"
+        class="d-block w-100 viewer-trigger <%= validImgs.length <= 2 ? 'rounded-3' : '' %>"
+        data-src="<%= validImgs[0] || '' %>"
+        alt="Paper image"
+        style="
+          height: 300px;
+          width: 300px !important;
+          object-fit: cover;
+          object-position: center;
+        "
+      />
+      <% } %>
+      <div class="d-flex flex-column mt-1">
+        <span style="font-weight: bolder; font-size: larger">
+          <%= capitalize(subj.title) %>
+        </span>
+        <span>
+          <i class="fa-solid fa-user-tie"></i>
+          <%= image.teacher ? capitalize(image.teacher.name) : '' %>
+        </span>
+        <span>
+          <i class="fa-solid fa-graduation-cap"></i>
+          <%= image.teacher && image.teacher.department ?
+          capitalize(image.teacher.department) : '' %>
+        </span>
+        <span
+          ><i class="fa-solid fa-clipboard"></i> <%= capitalize(image.examType)
+          %> term
+        </span>
+        <div>
+          <span
+            ><i class="fa-solid fa-clock"></i> Semester <%= image.semester %>
+          </span>
+          &nbsp; <span class="font-weight-bold">-</span>&nbsp;
+          <span> <%= image.year %> </span>
+        </div>
+      </div>
+      <!-- download button-->
+      <button
+        type="button"
+        class="btn btn-danger mt-2 w-100 download-btn"
+        data-images="<%= encodeURIComponent(JSON.stringify(validImgs)) %>"
+      >
+        Download paper
+      </button>
+    </div>
+    <% } } %> <% } %>
+  </div>
+  <% } else { %>
+  <!-- no search results -->
+  <div class="outermostDiv">
+    <div class="subjectCard px-3 border-danger">
+      We didn't find any <%= capitalize(filter) %> matching your search query.
+    </div>
+  </div>
+  <% } %>
+  <!-- Image viewer modal -->
+  <div
+    class="modal fade"
+    id="imageViewerModal"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-transparent border-0">
+        <div class="modal-body p-0 d-flex flex-column align-items-center">
+          <div class="w-100 d-flex justify-content-end p-2">
+            <div class="btn-group" role="group" aria-label="viewer controls">
+              <button
+                type="button"
+                class="btn btn-sm btn-light"
+                id="zoomOutBtn"
+              >
+                -
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-light"
+                id="resetZoomBtn"
+              >
+                Reset
+              </button>
+              <button type="button" class="btn btn-sm btn-light" id="zoomInBtn">
+                +
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+          <div
+            class="viewer-container d-flex justify-content-center align-items-center w-100"
+            style="
+              height: 75vh;
+              overflow: hidden;
+              background: rgba(0, 0, 0, 0.9);
+            "
+          >
+            <img
+              id="viewerImage"
+              src=""
+              alt="Viewing image"
+              style="
+                max-width: none;
+                width: auto;
+                height: auto;
+                max-height: 100%;
+                transform-origin: center center;
+                cursor: grab;
+              "
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script>
+  // downloading paper
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".download-btn");
+    if (!btn) return;
+    const imgsData = btn.getAttribute("data-images");
+    if (!imgsData) return;
+    let decoded = imgsData;
+    try {
+      decoded = decodeURIComponent(imgsData);
+    } catch (err) {}
+    let urls;
+    try {
+      urls = JSON.parse(decoded);
+    } catch (parseErr) {
+      console.error("Failed to parse images data", parseErr, decoded);
+      return;
+    }
+    (async function () {
+      urls = (urls || []).filter(
+        (u) => typeof u === "string" && u.trim() !== "",
+      );
+      if (urls.length === 0) return;
+      for (let i = 0; i < urls.length; i++) {
+        const url = urls[i];
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Fetch failed: " + res.status);
+          const blob = await res.blob();
+          const a = document.createElement("a");
+          const ext = url.split(".").pop().split(/[#?]/)[0] || "jpg";
+          const filename =
+            "paper" + (urls.length > 1 ? "-" + (i + 1) : "") + "." + ext;
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        } catch (err) {
+          console.error("Download failed for", url, err);
+          // fallback: open in new tab (useful for CORS-hosted images)
+          try {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } catch (e) {
+            console.error("Fallback open failed for", url, e);
+          }
+        }
+      }
+    })();
+  });
+</script>
+<script>
+  // Image viewer (zoom & pan)
+  (function () {
+    const modalEl = document.getElementById("imageViewerModal");
+    const viewerImg = document.getElementById("viewerImage");
+    let bsModal = null;
+    let scale = 1;
+    let startX = 0,
+      startY = 0,
+      posX = 0,
+      posY = 0,
+      isDragging = false;
+
+    function reset() {
+      scale = 1;
+      posX = 0;
+      posY = 0;
+      setTransform();
+      viewerImg.style.left = "0px";
+      viewerImg.style.top = "0px";
+    }
+
+    function setTransform() {
+      viewerImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+    }
+
+    function openViewer(src) {
+      if (!src) return;
+      viewerImg.src = src;
+      reset();
+      try {
+        bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+      } catch (e) {
+        // fallback: open in new tab
+        window.open(src, "_blank");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      const trg = e.target.closest(".viewer-trigger");
+      if (!trg) return;
+      const src = trg.getAttribute("data-src") || trg.src;
+      openViewer(src);
+    });
+
+    // wheel zoom
+    document.getElementById("imageViewerModal").addEventListener(
+      "wheel",
+      function (e) {
+        if (!viewerImg.src) return;
+        e.preventDefault();
+        const delta = -e.deltaY * 0.0015;
+        scale = Math.min(Math.max(0.5, scale + delta), 5);
+        setTransform();
+      },
+      { passive: false },
+    );
+
+    // drag to pan
+    viewerImg.addEventListener("mousedown", function (e) {
+      isDragging = true;
+      viewerImg.style.cursor = "grabbing";
+      startX = e.clientX - posX;
+      startY = e.clientY - posY;
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+      posX = e.clientX - startX;
+      posY = e.clientY - startY;
+      setTransform();
+    });
+    window.addEventListener("mouseup", function () {
+      isDragging = false;
+      viewerImg.style.cursor = "grab";
+    });
+
+    // touch support
+    viewerImg.addEventListener(
+      "touchstart",
+      function (e) {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX - posX;
+          startY = e.touches[0].clientY - posY;
+        }
+      },
+      { passive: true },
+    );
+    viewerImg.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!isDragging || e.touches.length !== 1) return;
+        posX = e.touches[0].clientX - startX;
+        posY = e.touches[0].clientY - startY;
+        setTransform();
+      },
+      { passive: true },
+    );
+    viewerImg.addEventListener("touchend", function () {
+      isDragging = false;
+    });
+
+    // controls
+    document.getElementById("zoomInBtn").addEventListener("click", function () {
+      scale = Math.min(5, scale + 0.25);
+      setTransform();
+    });
+    document
+      .getElementById("zoomOutBtn")
+      .addEventListener("click", function () {
+        scale = Math.max(0.5, scale - 0.25);
+        setTransform();
+      });
+    document.getElementById("resetZoomBtn").addEventListener("click", reset);
+
+    // reset when modal hidden
+    modalEl.addEventListener("hidden.bs.modal", function () {
+      viewerImg.src = "";
+      reset();
+    });
+  })();
+</script>

@@ -1,0 +1,159 @@
+<% layout("/layout/boilerplate") %>
+<body>
+  <%- include("../includes/searchBar") %> <% if (currentUser) {%>
+  <a
+    href="/teacher/new"
+    style="margin-bottom: 25px"
+    class="btn btn-danger position-fixed bottom-0 end-0 mb-5 me-3 text-white text-decoration-none z-3"
+    ><i class="fa-solid fa-plus"></i>
+  </a>
+  <% } %> <% if(allTeachers.length !== 0 ) {%>
+  <h2>Available <span style="color: red">Teachers</span></h2>
+  <div
+    class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
+  >
+    <% for (let teacher of allTeachers) { %>
+    <div class="border rounded-4 position-relative" style="width: 250px">
+      <a
+        href="/teacher/<%= teacher._id %>"
+        class="text-decoration-none text-black d-block"
+      >
+        <img
+          src="<%= teacher.profilePic %>"
+          class="card-img-top card-img"
+          alt="teacher image"
+        />
+        <div class="card-body p-2">
+          <div>
+            <b>
+              <% if (teacher.gender === "male"){ %>
+              <span style="color: red">Sir </span> <% } else {%>
+              <span style="color: red">Mam</span>
+              <% } %> <%= capitalize(teacher.name) %>
+            </b>
+          </div>
+          <p><%= capitalize(teacher.department)%></p>
+        </div>
+      </a>
+      <!-- dropdown placed outside the clickable link to avoid accidental navigation -->
+      <% if ( currentUser && ( isAdminUser || ( teacher.participant &&
+      currentUser._id && ( (typeof teacher.participant.equals === 'function' &&
+      teacher.participant.equals(currentUser._id)) ||
+      teacher.participant.toString() === currentUser._id.toString() ) && ((new
+      Date() - new Date(teacher.dateCreated)) / (1000 * 60 * 60) <= 30) ) ) ) {
+      %>
+      <div class="position-absolute top-0 end-0 m-2">
+        <div class="dropdown">
+          <button
+            class="btn btn-sm btn-link text-danger p-0"
+            type="button"
+            id="cardMenuBtn-<%= teacher._id %>"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i
+              class="fa-solid fa-ellipsis-vertical text-danger"
+              style="font-size: large"
+            ></i>
+          </button>
+          <ul
+            class="dropdown-menu dropdown-menu-end"
+            aria-labelledby="cardMenuBtn-<%= teacher._id %>"
+          >
+            <li>
+              <a class="dropdown-item" href="/teacher/<%= teacher._id %>/edit"
+                >Edit</a
+              >
+            </li>
+            <li>
+              <button
+                class="dropdown-item delete-btn"
+                type="button"
+                data-delete-url="/teacher/<%= teacher._id %>/delete"
+              >
+                Delete
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+  <% } else{%>
+  <h2>Available <span style="color: red">Teachers</span></h2>
+  <div class="outermostDiv">
+    <div style="color: red" class="subjectCard px-5">
+      No teacher is available yet!
+    </div>
+  </div>
+  <% } %>
+  <!-- Confirm delete modal -->
+  <div
+    class="modal fade"
+    id="confirmDeleteModal"
+    tabindex="-1"
+    aria-labelledby="confirmDeleteLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmDeleteLabel">Are you sure!</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body text-center">
+          If you delete this teacher, subjects and papers will be deleted as
+          well.
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            No
+          </button>
+          <form method="post" id="confirmDeleteForm" class="d-inline">
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script>
+  // Delete confirmation handling
+  document.addEventListener("click", function (e) {
+    const delBtn = e.target.closest(".delete-btn");
+    if (!delBtn) return;
+    e.stopPropagation();
+    const deleteUrl =
+      delBtn.dataset && delBtn.dataset.deleteUrl
+        ? delBtn.dataset.deleteUrl
+        : delBtn.getAttribute("data-delete-url");
+    const modalEl = document.getElementById("confirmDeleteModal");
+    if (!modalEl) return;
+    const confirmForm = modalEl.querySelector("#confirmDeleteForm");
+    if (confirmForm)
+      confirmForm.setAttribute(
+        "action",
+        deleteUrl ? deleteUrl + "?__method=DELETE" : "#",
+      );
+    try {
+      const bsModal = new bootstrap.Modal(modalEl);
+      bsModal.show();
+    } catch (err) {
+      // fallback: ask with native confirm
+      if (window.confirm("Are you sure you want to delete this teacher?")) {
+        if (deleteUrl) window.location.href = deleteUrl;
+      }
+    }
+  });
+</script>

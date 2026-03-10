@@ -1,0 +1,42 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div style="width: 300px">
+      <h2 class="mb-3">Login to <span style="color: red">Past papers</span></h2>
+      <form method="post" action="/login" class="needs-validation" novalidate>
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            placeholder="Enter username"
+            name="username"
+            required
+          />
+        </div>
+        <div class="mb-2">
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            placeholder="Enter password"
+            name="password"
+            minlength="8"
+            required
+          />
+          <div class="invalid-feedback">
+            Password should be at least 8 characters!
+          </div>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="showPassword" />
+          <label class="form-check-label" for="showPassword"
+            >Show password</label
+          >
+        </div>
+        <button type="submit" class="btn btn-danger w-100 my-2">Log in</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/showPassswordCheckbox.js"></script>
+</body>

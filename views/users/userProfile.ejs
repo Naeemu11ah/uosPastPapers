@@ -1,0 +1,297 @@
+<% layout("/layout/boilerplate") %>
+<body>
+  <!-- participant profile -->
+  <h2>Participant <span style="color: red">Profile</span></h2>
+  <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+    <div>
+      <img
+        src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
+        class="card-img-top card-img"
+        alt="participant image"
+      />
+      <div class="card-body p-2">
+        <b>
+          <p>
+            <% if (user.gender === "male"){ %>
+            <span style="color: red">Mr. </span> <% } else {%>
+            <span style="color: red">Ms. </span>
+            <% } %> <%= capitalize(user.name) %>
+          </p></b
+        >
+        <p><%= capitalize(user.department)%></p>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <!-- participant contributions -->
+  <h3>Participant <span style="color: red">Contributions</span></h3>
+  <div
+    class="d-flex justify-content-center align-content-center gap-2 mb-4 mt-3"
+  >
+    <button
+      class="tab-button"
+      data-tab="teachers"
+      onclick="showTab('teachers', this)"
+    >
+      Teachers
+    </button>
+    <button
+      class="tab-button"
+      data-tab="subjects"
+      onclick="showTab('subjects', this)"
+    >
+      Subjects
+    </button>
+    <button
+      class="tab-button"
+      data-tab="papers"
+      onclick="showTab('papers', this)"
+    >
+      Papers
+    </button>
+  </div>
+  <!-- tabs -->
+  <!-- Display teacher contributions -->
+  <div id="teachers" class="tab">
+    <% if (teachers.length === 0) { %>
+    <div class="d-flex alaign-items-center justify-content-center">
+      <p
+        class="text-secondary p-2 border border-danger rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        <%= user.name%> has not added any teachers yet.
+      </p>
+    </div>
+    <% }else { %>
+    <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+      <% teachers.forEach((teacher) => { %>
+      <a
+        href="/teacher/<%= teacher._id %>"
+        class="text-decoration-none text-black"
+      >
+        <div class="border rounded-4">
+          <img
+            src="<%= teacher.profilePic %>"
+            class="card-img-top card-img"
+            alt="teacher image"
+          />
+          <div class="card-body p-2">
+            <span class="me-2">
+              <b>
+                <% if (teacher.gender === "male") { %>
+                <span style="color: red">Sir </span>
+                <% } else { %>
+                <span style="color: red">Mam</span>
+                <% } %> <%= capitalize(teacher.name) %>
+              </b>
+            </span>
+            <p><%= capitalize(teacher.department) %></p>
+          </div>
+        </div>
+      </a>
+      <% })%>
+    </div>
+    <% } %>
+  </div>
+  <!-- Display subject contributions -->
+  <div id="subjects" class="tab">
+    <% if (subjects.length === 0) { %>
+    <div class="d-flex alaign-items-center justify-content-center">
+      <p
+        class="text-secondary p-2 border border-danger rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        <%= user.name%> has not added any subjects yet.
+      </p>
+    </div>
+    <% } else { %>
+    <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+      <% subjects.forEach((subject) => { %>
+      <a
+        href="/subject/<%= subject.teacher._id %>/images?subjectId=<%= subject._id %>"
+        class="text-decoration-none text-dark subjectCard"
+      >
+        <div class="d-flex align-content-center gap-1">
+          <span>
+            <i class="fa-solid fa-book"></i>
+          </span>
+          <div>
+            <%= capitalize(subject.title) %> &rarr;
+            <span style="color: red">
+              <% if(subject.teacher.gender === "male"){ %>
+              <span>Sir</span> <%}else{ %>
+              <span>Mam</span>
+              <% } %> <%= capitalize(subject.teacher.name) %>
+            </span>
+          </div>
+        </div>
+      </a>
+      <% })%>
+    </div>
+    <% } %>
+  </div>
+  <!-- Display paper contributions -->
+  <div id="papers" class="tab">
+    <% if (papers.length === 0) { %>
+    <div class="d-flex alaign-items-center justify-content-center">
+      <p
+        class="text-secondary p-2 border border-danger rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        <%= user.name%> has not added any papers yet.
+      </p>
+    </div>
+    <% } else { %>
+    <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
+      <% for (let subj of paperSubjects) { const imgs =
+      imagesBySubject[subj._id] || []; for (let j = 0; j < imgs.length; j++) {
+      const image = imgs[j]; %>
+      <div
+        class="border rounded-3 py-2 border-secondary px-2"
+        style="width: 320px"
+      >
+        <!--uploader and date-->
+        <div class="d-flex align-content-center justify-content-between mb-2">
+          <span>
+            <i class="fa-solid fa-upload fs-5" style="color: red"></i> by <%=
+            capitalize(user.name) %>
+          </span>
+          <span class="float-end">
+            <%= image.dateCreated ?
+            image.dateCreated.toLocaleString("en-GB",{day: 'numeric', month:
+            'short', year: 'numeric'}) : '' %>
+          </span>
+        </div>
+        <!--carousel-->
+        <% const imgsArr = (image.images || []).map(i => (typeof i === 'string'
+        ? i : (i && i.url) || '')); %> <% const validImgs = imgsArr.filter(u =>
+        typeof u === 'string' && u.trim() !== ''); %> <% if (validImgs.length >
+        1) { %>
+        <div
+          id="carousel-<%= image._id %>"
+          class="carousel slide"
+          style="width: 300px; max-width: 100%"
+        >
+          <div class="carousel-indicators">
+            <% for (let k = 0; k < imgsArr.length; k++) { %>
+            <button
+              type="button"
+              data-bs-target="#carousel-<%= image._id %>"
+              data-bs-slide-to="<%= k %>"
+              class="<%= k === 0 ? 'active' : '' %>"
+              aria-current="<%= k === 0 ? 'true' : 'false' %>"
+              aria-label="Slide <%= k + 1 %>"
+            ></button>
+            <% } %>
+          </div>
+          <div class="carousel-inner">
+            <% for (let k = 0; k < validImgs.length; k++) { %>
+            <div class="carousel-item <%= k === 0 ? 'active' : '' %>">
+              <img
+                src="<%= validImgs[k] %>"
+                class="d-block w-100 viewer-trigger <%= validImgs.length <= 2 ? 'rounded-3' : '' %>"
+                data-src="<%= validImgs[k] %>"
+                alt="Image <%= k+1 %>"
+                style="
+                  height: 300px;
+                  width: 300px !important;
+                  object-fit: cover;
+                  object-position: center;
+                "
+              />
+            </div>
+            <% } %>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carousel-<%= image._id %>"
+            data-bs-slide="prev"
+          >
+            <span
+              class="fa-solid fa-chevron-left text-black fs-3"
+              aria-hidden="true"
+            ></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carousel-<%= image._id %>"
+            data-bs-slide="next"
+          >
+            <span
+              class="fa-solid fa-chevron-right text-black fs-3"
+              aria-hidden="true"
+            ></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <% } else { %>
+        <img
+          src="<%= validImgs[0] || '' %>"
+          class="d-block w-100 viewer-trigger <%= validImgs.length <= 2 ? 'rounded-3' : '' %>"
+          data-src="<%= validImgs[0] || '' %>"
+          alt="Paper image"
+          style="
+            height: 300px;
+            width: 300px !important;
+            object-fit: cover;
+            object-position: center;
+          "
+        />
+        <% } %>
+        <div class="d-flex flex-column mt-1">
+          <span style="font-weight: bolder; font-size: larger">
+            <%= capitalize(subj.title) %>
+          </span>
+          <span>
+            <i class="fa-solid fa-user-tie"></i>
+            <%= image.teacher ? capitalize(image.teacher.name) : '' %>
+          </span>
+          <span>
+            <i class="fa-solid fa-graduation-cap"></i>
+            <%= image.teacher && image.teacher.department ?
+            capitalize(image.teacher.department) : '' %>
+          </span>
+          <span
+            ><i class="fa-solid fa-clipboard"></i> <%=
+            capitalize(image.examType) %> term
+          </span>
+          <div>
+            <span
+              ><i class="fa-solid fa-clock"></i> Semester <%= image.semester %>
+            </span>
+            &nbsp; <span class="font-weight-bold">-</span>&nbsp;
+            <span> <%= image.year %> </span>
+          </div>
+        </div>
+        <!-- download button-->
+        <button
+          type="button"
+          class="btn btn-danger mt-2 w-100 download-btn"
+          data-images="<%= encodeURIComponent(JSON.stringify(validImgs)) %>"
+        >
+          Download paper
+        </button>
+      </div>
+      <% } } %>
+    </div>
+    <% } %>
+  </div>
+</body>
+<script>
+  function showTab(tabId, btn) {
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach((tab) => {
+      tab.style.display = tab.id === tabId ? "block" : "none";
+    });
+    const buttons = document.querySelectorAll(".tab-button");
+    buttons.forEach((b) => b.classList.remove("active"));
+    const activeBtn =
+      btn || document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+    if (activeBtn) activeBtn.classList.add("active");
+  }
+  // Show the first tab by default
+  showTab("teachers");
+</script>

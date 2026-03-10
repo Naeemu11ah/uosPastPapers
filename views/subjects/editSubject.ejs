@@ -1,0 +1,31 @@
+<%- layout("/layout/boilerplate") %>
+<div class="outermostDiv">
+  <div style="width: 300px" class="border p-1 rounded-3">
+    <h3>Edit <span style="color: red">Subject</span></h3>
+    <br />
+    <form
+      class="needs-validation"
+      novalidate
+      action="/subject/<%= subject._id  %>/edit?__method=PATCH"
+      method="post"
+    >
+      <div class="mb-3">
+        <label class="form-label" for="title">Subject name </label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          placeholder="eg. Data structures"
+          name="title"
+          minlength="4"
+          value="<%= subject.title %>"
+          required
+        />
+        <div class="invalid-feedback">
+          You have to enter full name of the subject!
+        </div>
+      </div>
+      <button type="submit" class="btn btn-danger w-100">Update</button>
+    </form>
+  </div>
+</div>

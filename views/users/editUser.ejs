@@ -1,0 +1,104 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div style="width: 300px" class="border p-1 rounded-3">
+      <h2 class="mb-3">Edit user <span style="color: red">profile</span></h2>
+      <form
+        method="post"
+        action="/user/<%= user._id %>/edit?__method=PATCH"
+        enctype="multipart/form-data"
+        class="needs-validation"
+        novalidate
+      >
+        <div class="mb-2">
+          <label class="form-label" for="name">Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="name"
+            placeholder="Enter name"
+            name="name"
+            value="<%= user.name %>"
+            required
+          />
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="username">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            placeholder="Create username"
+            name="username"
+            minlength="5"
+            value="<%= user.username %>"
+            required
+          />
+          <div class="invalid-feedback">
+            Username should be at least 5 characters!
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="department">Department</label>
+          <input
+            type="text"
+            class="form-control"
+            id="department"
+            placeholder="Department name"
+            name="department"
+            minlength="3"
+            value="<%= user.department %>"
+            required
+          />
+          <div class="invalid-feedback">
+            Department name should be at least 3 characters!
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label text-danger" for="profilePic"
+            >Upload profile image again!</label
+          >
+          <input
+            type="file"
+            class="form-control"
+            id="profilePic"
+            name="profilePic"
+          />
+        </div>
+        <input id="male" class="form-check-input" type="radio" name="gender"
+        value="male" required <%= user.gender === 'male' ? 'checked' : '' %> />
+        <label for="male" class="form-check-label"> Male </label>
+        &nbsp; <input id="female" class="form-check-input" type="radio"
+        name="gender" value="female" required <%= user.gender === 'female' ?
+        'checked' : '' %> />
+        <label for="female" class="form-check-label"> Female </label>
+        <div class="mb-2 mt-1">
+          <label class="form-label" for="password"
+            >Want to change password?</label
+          >
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Create password"
+            name="password"
+            minlength="8"
+          />
+          <div class="invalid-feedback">
+            Password should be at least 8 characters!
+          </div>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="showPassword" />
+          <label class="form-check-label" for="showPassword"
+            >Show password</label
+          >
+        </div>
+        <button type="submit" class="btn btn-danger w-100 my-2">
+          Save changes
+        </button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/showPassswordCheckbox.js"></script>
+</body>

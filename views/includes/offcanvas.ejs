@@ -1,0 +1,84 @@
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="mobileMenu"
+  aria-labelledby="mobileMenuLabel"
+>
+  <div class="offcanvas-header">
+    <h4 class="offcanvas-title" id="mobileMenuLabel">
+      <a href="/teacher" style="color: black; text-decoration: none"
+        >Past papers</a
+      >
+    </h4>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body bg-transparent">
+    <div class="list-group bg-transparent">
+      <a
+        href="/teacher"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        ><i class="fa-solid fa-house offcanvasIcon"></i> Home</a
+      >
+      <a
+        href="/course"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        ><i class="fa-solid fa-book offcanvasIcon"></i> Course</a
+      >
+      <a
+        href="/contribute"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        ><i class="fa-solid fa-hand-holding-heart offcanvasIcon"></i>
+        Contribute</a
+      >
+      <a
+        href="/user"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        ><i class="fa-solid fa-user-pen offcanvasIcon"></i> Participants</a
+      >
+      <a
+        href="/about"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        ><i class="fa-solid fa-circle-info offcanvasIcon"></i> About</a
+      >
+      <!-- theme toggle in offcanvas (anchor styled like other links) -->
+      <a
+        href="#"
+        id="theme-toggle-offcanvas"
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        title="Toggle theme"
+      >
+        <i id="theme-icon-offcanvas" class="fa-solid offcanvasIcon"></i> Theme
+      </a>
+
+      <% if(currentUser){%> <% if (isAdminUser) { %>
+      <a
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        href="/signup"
+        ><i class="fa-solid fa-user-plus offcanvasIcon"></i> Create account</a
+      >
+      <% } %>
+      <a
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        href="/logout"
+        ><i
+          class="fa-solid fa-right-to-bracket offcanvasIcon"
+          style="color: red"
+        ></i>
+        Log out</a
+      >
+      <%}%> <% if(!currentUser){%>
+
+      <a
+        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        href="/login"
+        ><i class="fa-solid fa-right-to-bracket offcanvasIcon"></i> Log in</a
+      >
+      <%}%>
+    </div>
+  </div>
+</div>
