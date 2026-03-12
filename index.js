@@ -8,7 +8,7 @@ const requiredEnvVars = [
   "CLOUD_NAME",
   "API_KEY",
   "API_SECRET",
-  // "MONGODB_ATLAS_URL",
+  "MONGODB_ATLAS_URL",
 ];
 const missingEnvVars = requiredEnvVars.filter((v) => !process.env[v]);
 if (missingEnvVars.length > 0) {
@@ -25,7 +25,7 @@ const app = express();
 const path = require("path");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
-// const { MongoStore } = require("connect-mongo");
+const { MongoStore } = require("connect-mongo");
 const imagesRoute = require("./routes/images");
 const pagesRoute = require("./routes/pages");
 const subjectsRoute = require("./routes/subjects");
@@ -37,19 +37,19 @@ const User = require("./models/user");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 
-// const store = MongoStore.create({
-//   mongoUrl: process.env.MONGODB_ATLAS_URL,
-//   crypto: {
-//     secret: process.env.MY_SECRET,
-//   },
-//   touchAfter: 24 * 60 * 60,
-// });
-// store.on("error", (err) => {
-//   console.log("Error in Mongo Session store!", err);
-// });
+const store = MongoStore.create({
+  mongoUrl: process.env.MONGODB_ATLAS_URL,
+  crypto: {
+    secret: process.env.MY_SECRET,
+  },
+  touchAfter: 24 * 60 * 60,
+});
+store.on("error", (err) => {
+  console.log("Error in Mongo Session store!", err);
+});
 
 const sessionOption = {
-  // store,
+  store,
   secret: process.env.MY_SECRET,
   resave: false,
   saveUninitialized: true,
@@ -76,8 +76,8 @@ passport.deserializeUser(User.deserializeUser());
 
 // connecting to mongodb
 async function main() {
-  const mongoUrl =
-    process.env.MONGODB_ATLAS_URL || "mongodb://localhost:27017/UOSPastPapers";
+  // "mongodb://localhost:27017/UOSPastPapers";
+  const mongoUrl = process.env.MONGODB_ATLAS_URL;
   await mongoose.connect(mongoUrl);
 }
 main()

@@ -1,8 +1,8 @@
 <% layout("/layout/boilerplate") %>
 <body>
   <!-- administrator -->
-  <% if (adminUsers && adminUsers.length) { %>
   <h2 style="color: red">Administrator</h2>
+  <% if (adminUsers && adminUsers.length) { %>
   <div
     class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
   >
@@ -86,9 +86,16 @@
     </div>
     <% } %>
   </div>
+  <% }else{%>
+  <div class="outermostDiv">
+    <div style="color: red" class="subjectCard px-5">
+      Admin is not selected yet!
+    </div>
+  </div>
+  <% } %>
   <hr />
+  <% if(allUsers.length !== 0 ) {%>
   <!-- participants -->
-  <% } %> <% if(allUsers.length !== 0 ) {%>
   <h2 style="color: red">Participants</h2>
   <div
     class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
@@ -159,10 +166,10 @@
   </div>
   <% } else{%>
   <h2>Available <span style="color: red">Participants</span></h2>
-  // if no participants are available
+  <!-- if no participants are available -->
   <div class="outermostDiv">
     <div style="color: red" class="subjectCard px-5">
-      No participant is available yet!
+      No participants are available yet!
     </div>
   </div>
   <% } %>
