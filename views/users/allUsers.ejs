@@ -14,9 +14,14 @@
       >
         <img
           src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
-          class="card-img-top"
+          class=""
+          style="
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+          "
           alt="participant's image"
-          style="width: 100%; height: 200px; border-radius: 20%"
         />
       </a>
       <!--dropdown-->
@@ -101,17 +106,26 @@
     class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
   >
     <% for (let user of allUsers) { %>
-    <div class="border rounded-4 position-relative">
+    <div
+      class="border border-secondary rounded-4 position-relative p-2"
+      style="width: 250px"
+    >
       <a
         href="/user/<%= user._id %>"
-        class="text-decoration-none text-black d-block"
+        class="text-decoration-none text-black d-block text-center"
       >
         <img
           src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
-          class="card-img-top card-img"
+          class=""
+          style="
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+          "
           alt="participant's image"
         />
-        <div class="card-body p-2">
+        <div class="card-body mt-1 text-center">
           <div>
             <b>
               <% if (user.gender === "male"){ %>

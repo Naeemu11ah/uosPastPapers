@@ -9,7 +9,7 @@
         class="card-img-top card-img"
         alt="participant image"
       />
-      <div class="card-body p-2">
+      <div class="card-body text-center">
         <b>
           <p>
             <% if (user.gender === "male"){ %>
@@ -69,13 +69,19 @@
         href="/teacher/<%= teacher._id %>"
         class="text-decoration-none text-black"
       >
-        <div class="border rounded-4">
+        <div class="border border-secondary rounded-4 text-center p-2" style="width: 250px">
           <img
             src="<%= teacher.profilePic %>"
-            class="card-img-top card-img"
+            class=""
+            style="
+              width: 100px;
+              height: 100px;
+              object-fit: cover;
+              border-radius: 50%;
+            "
             alt="teacher image"
           />
-          <div class="card-body p-2">
+          <div class="card-body mt-1 text-center">
             <span class="me-2">
               <b>
                 <% if (teacher.gender === "male") { %>

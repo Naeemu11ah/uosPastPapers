@@ -129,6 +129,15 @@ footer {
   border-bottom: 3px solid #fe424d !important;
 }
 
+/* Prevent Bootstrap's active background in offcanvas list-group items
+   — keep link background transparent and only show the underline */
+.offcanvas .list-group-item.offcanvas_anchorTags.active,
+.offcanvas .list-group-item.offcanvas_anchorTags.active:hover,
+.offcanvas .list-group-item.offcanvas_anchorTags.active:focus {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
 /* contributions tab buttons */
 .tab-button {
   border: none;
