@@ -82,6 +82,35 @@
     } else {
       setTheme("light");
     }
+    // mark active navbar/offcanvas links based on current path
+    function markActiveNav() {
+      const path = location.pathname || "/";
+      // desktop nav links
+      document.querySelectorAll('.nav-link').forEach(a => {
+        try {
+          const href = a.getAttribute('href');
+          if (!href) return;
+          if (href === '/' ? path === '/' : path.startsWith(href)) {
+            a.classList.add('active');
+          } else {
+            a.classList.remove('active');
+          }
+        } catch (e) {}
+      });
+      // offcanvas/mobile links
+      document.querySelectorAll('.offcanvas_anchorTags').forEach(a => {
+        try {
+          const href = a.getAttribute('href');
+          if (!href || href === '#') return;
+          if (href === '/' ? path === '/' : path.startsWith(href)) {
+            a.classList.add('active');
+          } else {
+            a.classList.remove('active');
+          }
+        } catch (e) {}
+      });
+    }
+    markActiveNav();
     const btns = document.querySelectorAll("#theme-toggle, #theme-toggle-offcanvas");
     btns.forEach(btn => {
       if (btn) btn.addEventListener("click", toggleTheme);

@@ -52,11 +52,11 @@ currentPath.startsWith(prefix) ? "active" : ""; } %>
           </button>
 
           <% if (currentUser) { %> <% if (isAdminUser) { %>
-          <a class="nav-link" href="/signup">Create account</a>
+          <a class="nav-link <%= isActive('/signup') %>" href="/signup">Create account</a>
           <%}%>
           <a class="nav-link fw-bold text-danger" href="/logout"> Logout </a>
           <% } %> <% if (!currentUser) { %>
-          <a class="nav-link" href="/login"><b>Login</b></a>
+          <a class="nav-link <%= isActive('/login') %>" href="/login"><b>Login</b></a>
           <% } %>
         </div>
       </div>

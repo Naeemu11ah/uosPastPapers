@@ -97,7 +97,7 @@ app.use((req, res, next) => {
   // Helper to check if current user is admin
   res.locals.isAdminUser = req.user && req.user.role === "admin";
   // expose the current request path so templates can mark active links
-  res.locals.currentPath = req.path;
+  res.locals.currentPath = req.baseUrl + req.path;
   // make request object available to views (for og:url etc.)
   res.locals.request = req;
   // default SEO locals -- can be overridden by route handlers

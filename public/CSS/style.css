@@ -23,28 +23,6 @@ nav {
   font-size: 17px;
 }
 
-/* light mode footer background */
-footer {
-  background-color: silver;
-}
-
-/* active link indicator */
-.nav-link.active {
-  border-bottom: 2px solid red !important;
-}
-
-/* contributions tab buttons */
-.tab-button {
-  border: none;
-  background-color: transparent;
-  font-size: 17px;
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
-}
-.tab-button.active {
-  border-bottom: 2px solid red !important;
-}
-
 .fa-file-lines {
   color: #fe424d;
   font-size: xx-large;
@@ -111,7 +89,58 @@ footer {
   color: #404040;
 }
 
-/* Privacy and Terms styles by AI*/
+/* ---------------------------------------------
+Below styling is done by Ai Styling Assistant  /
+---------------------
+Privacy and Terms    \
+---------------------------------------------*/
+
+/* light mode footer background */
+footer {
+  background-color: silver;
+}
+
+/* active link indicator */
+.nav-link.active {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #fe424d !important;
+}
+
+/* make offcanvas (mobile) links show a red underline when active */
+.offcanvas_anchorTags.active {
+  border-bottom: 2px solid #fe424d !important;
+}
+
+/* More robust underline using a pseudo-element so it's always visible and can animate */
+.navbar-nav .nav-link {
+  display: inline-block;
+  padding-bottom: 6px; /* space for underline */
+}
+.nav-link.active {
+  border-bottom: 3px solid #fe424d !important;
+}
+
+/* Offcanvas (mobile) underline - simpler border approach */
+.offcanvas_anchorTags {
+  padding-bottom: 0.4rem;
+}
+.offcanvas_anchorTags.active {
+  border-bottom: 3px solid #fe424d !important;
+}
+
+/* contributions tab buttons */
+.tab-button {
+  border: none;
+  background-color: transparent;
+  font-size: 17px;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+.tab-button.active {
+  border-bottom: 2px solid red !important;
+}
+
 .policy-container {
   max-width: 900px;
   margin: 32px auto;
@@ -178,13 +207,8 @@ footer {
 }
 
 /* --------------------------------------------------------------------------
-   Dark / light mode support
-   Default theme is dark. A `dark-mode` class is added to <body> when dark
-   mode is active. JavaScript will toggle the class and persist the choice in
-   localStorage.
-   All overrides are intentionally scoped to `body.dark-mode` so that the
-   default styling remains unchanged for light mode.
-   You can expand these selectors as you add new components.
+  Dark / light mode support -- A `dark-mode` class is added to <body> when dark mode is active. JavaScript will toggle the class and persist the choice in localStorage.
+  All overrides are intentionally scoped to `body.dark-mode` so that the default styling remains unchanged for light mode. You can expand these selectors as you add new components.
 */
 
 body.dark-mode {
@@ -209,6 +233,10 @@ body.dark-mode .nav-link,
 body.dark-mode .offcanvas_anchorTags {
   color: #e0e0e0 !important;
 }
+body.dark-mode .nav-link.active,
+body.dark-mode .offcanvas_anchorTags.active {
+  border-bottom-color: #ff8686 !important;
+}
 
 /* cards and panels */
 body.dark-mode .card,
@@ -231,8 +259,7 @@ body.dark-mode .tab-button i {
   color: inherit !important;
 }
 
-/* forms, inputs, alerts, etc. inherit text color automatically
-   and ensure standalone inputs/selects/textarea also obey dark mode */
+/* forms, inputs, alerts, etc. inherit text color automatically and ensure standalone inputs/selects/textarea also obey dark mode */
 body.dark-mode .form-control,
 body.dark-mode .form-select,
 body.dark-mode input,
@@ -255,12 +282,7 @@ body.dark-mode searchBar select {
   color: #e0e0e0 !important;
 }
 
-/* ------------------------------------------------------------------
-   Dark-mode form field overrides
-   - always keep dark background during focus, value-entered, and autofill
-   - do **not** override bootstrap invalid styles (red borders)
- ------------------------------------------------------------------ */
-
+/* Dark-mode form field overrides - always keep dark background during focus, value-entered, and autofill - do **not** override bootstrap invalid styles (red borders) */
 body.dark-mode input,
 body.dark-mode select,
 body.dark-mode textarea,
@@ -295,7 +317,7 @@ body.dark-mode input:-webkit-autofill:active,
 body.dark-mode textarea:-webkit-autofill,
 body.dark-mode textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
-          box-shadow: 0 0 0 30px #2a2a2a inset !important;
+  box-shadow: 0 0 0 30px #2a2a2a inset !important;
   background-color: #2a2a2a !important;
 }
 
@@ -317,14 +339,11 @@ searchBar input:-webkit-autofill:focus,
 searchBar input:-webkit-autofill:hover,
 searchBar input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px transparent inset !important;
-          box-shadow: 0 0 0 30px transparent inset !important;
+  box-shadow: 0 0 0 30px transparent inset !important;
   background-color: transparent !important;
 }
 
-/* ------------------------------------------------------------------
-   General fix: prevent Bootstrap from switching backgrounds to white
-   during focus/typing in any mode.  Keep whatever color was already set.
- ------------------------------------------------------------------ */
+/* General fix: prevent Bootstrap from switching backgrounds to white during focus/typing in any mode.  Keep whatever color was already set. */
 .form-control:focus,
 .form-select:focus,
 input:focus,
@@ -337,7 +356,7 @@ input:-webkit-autofill,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 30px inherit inset !important;
-          box-shadow: 0 0 0 30px inherit inset !important;
+  box-shadow: 0 0 0 30px inherit inset !important;
   background-color: inherit !important;
 }
 
@@ -433,9 +452,7 @@ body.dark-mode .text-decoration-none {
   color: inherit;
 }
 
-/* onto the next section, you can add more overrides as needed */
-
-/* make the navbar toggler (hamburger) and offcanvas close button visible in dark mode */
+/* onto the next section, you can add more overrides as needed */ /* make the navbar toggler (hamburger) and offcanvas close button visible in dark mode */
 body.dark-mode .navbar-toggler-icon,
 body.dark-mode .btn-close {
   filter: invert(1) brightness(2);

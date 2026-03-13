@@ -21,7 +21,7 @@ const TeacherSchema = new mongoose.Schema({
     type: String,
     default: function () {
       return this.gender === "male"
-        ? "https://res.cloudinary.com/durkwcjdo/image/upload/v1773383057/male-teacher-profile-pic_le5otr.png"
+        ? "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg"
         : "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
     },
   },

@@ -21,28 +21,28 @@
     <div class="list-group bg-transparent">
       <a
         href="/teacher"
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/teacher') ? 'active' : '' %>"
         ><i class="fa-solid fa-house offcanvasIcon"></i> Home</a
       >
       <a
         href="/course"
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/course') ? 'active' : '' %>"
         ><i class="fa-solid fa-book offcanvasIcon"></i> Course</a
       >
       <a
         href="/contribute"
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/contribute') ? 'active' : '' %>"
         ><i class="fa-solid fa-hand-holding-heart offcanvasIcon"></i>
         Contribute</a
       >
       <a
         href="/user"
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/user') ? 'active' : '' %>"
         ><i class="fa-solid fa-user-pen offcanvasIcon"></i> Participants</a
       >
       <a
         href="/about"
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/about') ? 'active' : '' %>"
         ><i class="fa-solid fa-circle-info offcanvasIcon"></i> About</a
       >
       <!-- theme toggle in offcanvas (anchor styled like other links) -->
@@ -63,7 +63,7 @@
       >
       <% } %>
       <a
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/logout') ? 'active' : '' %>"
         href="/logout"
         ><i
           class="fa-solid fa-right-to-bracket offcanvasIcon"
@@ -74,7 +74,7 @@
       <%}%> <% if(!currentUser){%>
 
       <a
-        class="list-group-item list-group-item-action offcanvas_anchorTags"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/login') ? 'active' : '' %>"
         href="/login"
         ><i class="fa-solid fa-right-to-bracket offcanvasIcon"></i> Log in</a
       >
