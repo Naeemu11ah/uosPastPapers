@@ -7,9 +7,9 @@ const Image = require("../models/Image");
 const { isUserLoggedIn, checkEditPermission } = require("../utils/middlewares");
 const validateTeacher = require("../utils/validateTeacher");
 const DEFAULT_MALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1772730610/male_profile_picture_rmruhi.png";
+  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773383057/male-teacher-profile-pic_le5otr.png";
 const DEFAULT_FEMALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1772730610/female_profile_pic_nsxolh.jpg";
+  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
 function getDefaultPic(gender) {
   return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
 }
@@ -25,7 +25,8 @@ router.get(
     res.render("teachers/allTeachers.ejs", {
       allTeachers,
       title: "Teachers – UOS Past Papers",
-      metaDescription: "Browse a list of teachers and access their subject papers."
+      metaDescription:
+        "Browse a list of teachers and access their subject papers.",
     });
   }),
 );
@@ -37,7 +38,8 @@ router.get(
   asyncWrap(async (req, res) => {
     res.render("teachers/newTeacher.ejs", {
       title: "Add New Teacher – UOS Past Papers",
-      metaDescription: "Register a new teacher so students can upload past papers."
+      metaDescription:
+        "Register a new teacher so students can upload past papers.",
     });
   }),
 );
@@ -66,7 +68,7 @@ router.post(
         gender,
         existing,
         title: "Confirm Teacher Addition – UOS Past Papers",
-        metaDescription: "Confirm adding a teacher when duplicates are found."
+        metaDescription: "Confirm adding a teacher when duplicates are found.",
       });
     }
 
@@ -92,7 +94,7 @@ router.get(
       teacher,
       subjects,
       title: `${teacher.name} – Subjects & Papers`,
-      metaDescription: `Explore subjects and papers for ${teacher.name}.`
+      metaDescription: `Explore subjects and papers for ${teacher.name}.`,
     });
   }),
 );
@@ -112,7 +114,7 @@ router.get(
     res.render("teachers/editTeacher.ejs", {
       teacher,
       title: "Edit Teacher – UOS Past Papers",
-      metaDescription: "Update teacher details such as name or department."
+      metaDescription: "Update teacher details such as name or department.",
     });
   }),
 );

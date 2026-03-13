@@ -4,9 +4,9 @@ const Subject = require("../models/Subject");
 const Image = require("../models/Image");
 const cloudConfig = require("../cloudConfig");
 const DEFAULT_MALE_PIC =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvG_T2e_jE-VxZCIkDp0h6wPskEtxsXcwbcA&s";
+  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773383057/male-teacher-profile-pic_le5otr.png";
 const DEFAULT_FEMALE_PIC =
-  "https://static.vecteezy.com/system/resources/previews/039/845/007/non_2x/placeholder-avatar-female-person-default-woman-avatar-image-gray-profile-anonymous-face-picture-illustration-isolated-on-white-vector.jpg";
+  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
 function getDefaultPic(gender) {
   return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
 }

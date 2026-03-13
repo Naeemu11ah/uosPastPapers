@@ -13,17 +13,26 @@
     class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
   >
     <% for (let teacher of allTeachers) { %>
-    <div class="border rounded-4 position-relative" style="width: 250px">
+    <div
+      class="border border-danger rounded-4 position-relative p-2"
+      style="width: 250px "
+    >
       <a
         href="/teacher/<%= teacher._id %>"
-        class="text-decoration-none text-black d-block"
+        class="text-decoration-none text-black d-block text-center"
       >
         <img
           src="<%= teacher.profilePic %>"
-          class="card-img-top card-img"
+          class=""
+          style="
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+          "
           alt="teacher image"
         />
-        <div class="card-body p-2">
+        <div class="card-body mt-1 text-center">
           <div>
             <b>
               <% if (teacher.gender === "male"){ %>
