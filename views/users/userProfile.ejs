@@ -34,20 +34,21 @@
       onclick="showTab('teachers', this)"
     >
       Teachers
+      <sup style="color: red; font-weight: bold"><%= teachers.length %></sup>
     </button>
     <button
       class="tab-button"
       data-tab="subjects"
       onclick="showTab('subjects', this)"
     >
-      Subjects
+      Subjects <sup style="color: red; font-weight: bold"><%= subjects.length %></sup>
     </button>
     <button
       class="tab-button"
       data-tab="papers"
       onclick="showTab('papers', this)"
     >
-      Papers
+      Papers <sup style="color: red; font-weight: bold"><%= papers.length %></sup>
     </button>
   </div>
   <!-- tabs -->
@@ -69,7 +70,10 @@
         href="/teacher/<%= teacher._id %>"
         class="text-decoration-none text-black"
       >
-        <div class="border border-secondary rounded-4 text-center p-2" style="width: 250px">
+        <div
+          class="border border-secondary rounded-4 text-center p-2"
+          style="width: 250px"
+        >
           <img
             src="<%= teacher.profilePic %>"
             class=""

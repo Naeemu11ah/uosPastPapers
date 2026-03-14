@@ -269,7 +269,15 @@ router.post(
 router.get(
   "/about",
   asyncWrap(async (req, res) => {
+    teachersCount = await Teacher.countDocuments({});
+    subjectsCount = await Subject.countDocuments({});
+    papersCount = await Image.countDocuments({});
+    usersCount = await User.countDocuments({});
     res.render("pages/about", {
+      teachersCount,
+      subjectsCount,
+      papersCount,
+      usersCount,
       title: "About – UOS Past Papers",
       metaDescription:
         "Learn about the UOS Past Papers project and our mission.",
