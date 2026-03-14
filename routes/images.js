@@ -15,6 +15,30 @@ try {
 } catch (e) {
   cloudinary = require("cloudinary").v2;
 }
+// helper to extract public id from a Cloudinary url
+const extractPublicIdFromUrl = (url) => {
+  if (!url) return null;
+  const m = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-zA-Z0-9]+(?:$|\?)/);
+  return m ? m[1] : null;
+};
+
+// helper to delete image record from Cloudinary; accepts string url or image object with `filename`/`url`
+const deleteCloudinaryImage = async (img) => {
+  try {
+    if (!img) return;
+    if (typeof img === "string") {
+      const publicId = extractPublicIdFromUrl(img);
+      if (publicId) await cloudinary.uploader.destroy(publicId);
+    } else if (img && img.filename) {
+      await cloudinary.uploader.destroy(img.filename);
+    } else if (img && img.url) {
+      const publicId = extractPublicIdFromUrl(img.url);
+      if (publicId) await cloudinary.uploader.destroy(publicId);
+    }
+  } catch (err) {
+    console.log("Cloudinary delete error:", err);
+  }
+};
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024, files: 2 },
@@ -151,6 +175,14 @@ router.post(
       });
     } catch (err) {
       console.error("Error saving image:", err.message);
+      // cleanup: remove any uploaded images from Cloudinary
+      try {
+        for (const img of images) {
+          await deleteCloudinaryImage(img);
+        }
+      } catch (delErr) {
+        console.error("Error deleting uploaded images after DB failure:", delErr);
+      }
       req.flash(
         "error",
         `Failed to save paper: ${err.message || "Database error"}`,
@@ -311,6 +343,9 @@ router.post(
       };
     };
 
+    // track newly uploaded images in this edit operation so we can rollback on failure
+    const newlyUploaded = [];
+
     const extractPublicIdFromUrl = (url) => {
       if (!url) return null;
       const m = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-zA-Z0-9]+(?:$|\?)/);
@@ -341,6 +376,7 @@ router.post(
     if (req.files && req.files.page1 && req.files.page1[0]) {
       const uploaded = await processAndUpload(req.files.page1[0]);
       if (uploaded) {
+        newlyUploaded.push(uploaded);
         // delete old first image
         if (finalImages[0]) await deleteCloudinaryImage(finalImages[0]);
         finalImages[0] = uploaded;
@@ -351,6 +387,7 @@ router.post(
     if (req.files && req.files.page2 && req.files.page2[0]) {
       const uploaded = await processAndUpload(req.files.page2[0]);
       if (uploaded) {
+        newlyUploaded.push(uploaded);
         if (finalImages[1]) await deleteCloudinaryImage(finalImages[1]);
         finalImages[1] = uploaded;
       }
@@ -382,6 +419,14 @@ router.post(
       req.flash("success", "Paper updated!");
     } catch (err) {
       console.log(err);
+      // rollback: remove any newly uploaded images since DB save failed
+      try {
+        for (const img of newlyUploaded) {
+          await deleteCloudinaryImage(img);
+        }
+      } catch (delErr) {
+        console.error("Error deleting newly uploaded images after update failure:", delErr);
+      }
       req.flash("error", "Failed to update paper.");
     }
 
