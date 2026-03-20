@@ -21,7 +21,9 @@ function escapeRegExp(string) {
 router.get(
   "/",
   asyncWrap(async (req, res) => {
-    let allTeachers = await Teacher.find({});
+    let allTeachers = await Teacher.find({})
+      .collation({ locale: "en", strength: 2 })
+      .sort({ name: 1 });
     res.render("teachers/allTeachers.ejs", {
       allTeachers,
       title: "Teachers – UOS Past Papers",
@@ -89,7 +91,9 @@ router.get(
       req.flash("error", "Teacher does not exist!");
       return res.redirect("/teacher");
     }
-    const subjects = await Subject.find({ teacher: id });
+    const subjects = await Subject.find({ teacher: id })
+      .collation({ locale: "en", strength: 2 })
+      .sort({ title: 1 });
     res.render("teachers/teacherSubjects.ejs", {
       teacher,
       subjects,
