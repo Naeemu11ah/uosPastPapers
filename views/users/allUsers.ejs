@@ -13,7 +13,7 @@
         class="text-decoration-none text-black d-block"
       >
         <img
-          src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
+          src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg') %>"
           class=""
           style="
             width: 200px;
@@ -115,7 +115,7 @@
         class="text-decoration-none text-black d-block text-center"
       >
         <img
-          src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
+          src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg') %>"
           class=""
           style="
             width: 100px;

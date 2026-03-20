@@ -41,14 +41,16 @@
       data-tab="subjects"
       onclick="showTab('subjects', this)"
     >
-      Subjects <sup style="color: red; font-weight: bold"><%= subjects.length %></sup>
+      Subjects
+      <sup style="color: red; font-weight: bold"><%= subjects.length %></sup>
     </button>
     <button
       class="tab-button"
       data-tab="papers"
       onclick="showTab('papers', this)"
     >
-      Papers <sup style="color: red; font-weight: bold"><%= papers.length %></sup>
+      Papers
+      <sup style="color: red; font-weight: bold"><%= papers.length %></sup>
     </button>
   </div>
   <!-- tabs -->
@@ -74,17 +76,10 @@
           class="border border-secondary rounded-4 text-center p-2"
           style="width: 250px"
         >
-          <img
-            src="<%= teacher.profilePic %>"
-            class=""
-            style="
-              width: 100px;
-              height: 100px;
-              object-fit: cover;
-              border-radius: 50%;
-            "
-            alt="teacher image"
-          />
+          <img src="<% if (teacher.gender === "male" ) {%> /assets/male_pic.jpg
+          <% } else { %> /assets/female_pic.jpg <% } %>" style=" width: 100px;
+          height: 100px; object-fit: cover; border-radius: 50%; " alt="teacher
+          image" />
           <div class="card-body mt-1 text-center">
             <span class="me-2">
               <b>

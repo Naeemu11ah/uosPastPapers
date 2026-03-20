@@ -10,13 +10,7 @@ const User = require("../models/user");
 router.get(
   "/",
   asyncWrap(async (req, res) => {
-    let allTeachers = await Teacher.find({});
-    res.render("teachers/allTeachers.ejs", {
-      allTeachers,
-      title: "Teachers – UOS Past Papers",
-      metaDescription:
-        "Browse a list of teachers and access their subject papers.",
-    });
+    res.redirect("/teacher");
   }),
 );
 

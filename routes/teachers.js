@@ -6,13 +6,14 @@ const Subject = require("../models/Subject");
 const Image = require("../models/Image");
 const { isUserLoggedIn, checkEditPermission } = require("../utils/middlewares");
 const validateTeacher = require("../utils/validateTeacher");
-const DEFAULT_MALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg";
-const DEFAULT_FEMALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
-function getDefaultPic(gender) {
-  return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
-}
+// const DEFAULT_MALE_PIC =
+//   "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg";
+// const DEFAULT_FEMALE_PIC =
+//   "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
+// // Disabled gender-based default profile pictures — views will handle display
+// // function getDefaultPic(gender) {
+// //   return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
+// // }
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
 }
@@ -135,16 +136,14 @@ router.patch(
       req.flash("error", "Teacher does not exist!");
       return res.redirect("/teacher");
     }
-    // If gender changed and the teacher is still using the default profile pic,
-    // update it to the corresponding default for the new gender. Do not
-    // overwrite custom profile pictures.
-    const oldGender = teacher.gender;
-    if (gender && gender !== oldGender) {
-      const oldDefault = getDefaultPic(oldGender);
-      if (!teacher.profilePic || teacher.profilePic === oldDefault) {
-        teacher.profilePic = getDefaultPic(gender);
-      }
-    }
+    // Gender-based profile picture updates disabled; views will handle display.
+    // const oldGender = teacher.gender;
+    // if (gender && gender !== oldGender) {
+    //   const oldDefault = getDefaultPic(oldGender);
+    //   if (!teacher.profilePic || teacher.profilePic === oldDefault) {
+    //     teacher.profilePic = getDefaultPic(gender);
+    //   }
+    // }
     teacher.name = name;
     teacher.department = department;
     teacher.gender = gender;

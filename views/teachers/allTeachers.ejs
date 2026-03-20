@@ -15,23 +15,16 @@
     <% for (let teacher of allTeachers) { %>
     <div
       class="border border-secondary rounded-4 position-relative p-2"
-      style="width: 250px "
+      style="width: 250px"
     >
       <a
         href="/teacher/<%= teacher._id %>"
         class="text-decoration-none text-black d-block text-center"
       >
-        <img
-          src="<%= teacher.profilePic %>"
-          class=""
-          style="
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 50%;
-          "
-          alt="teacher image"
-        />
+        <img src="<% if (teacher.gender === "male" ) {%> /assets/male_pic.jpg <%
+        } else { %> /assets/female_pic.jpg <% } %>" style=" width: 100px;
+        height: 100px; object-fit: cover; border-radius: 50%; " alt="teacher
+        image" />
         <div class="card-body mt-1 text-center">
           <div>
             <b>

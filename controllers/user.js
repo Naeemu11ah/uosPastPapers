@@ -3,13 +3,13 @@ const Teacher = require("../models/Teacher");
 const Subject = require("../models/Subject");
 const Image = require("../models/Image");
 const cloudConfig = require("../cloudConfig");
-const DEFAULT_MALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg";
-const DEFAULT_FEMALE_PIC =
-  "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
-function getDefaultPic(gender) {
-  return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
-}
+// const DEFAULT_MALE_PIC =
+//   "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg";
+// const DEFAULT_FEMALE_PIC =
+//   "https://res.cloudinary.com/durkwcjdo/image/upload/v1773385003/teacher-female-circular-profile-pic_e1wyxy.jpg";
+// function getDefaultPic(gender) {
+//   return gender === "male" ? DEFAULT_MALE_PIC : DEFAULT_FEMALE_PIC;
+// }
 
 module.exports.renderSignupForm = (req, res) => {
   res.render("users/signup", {
@@ -21,8 +21,10 @@ module.exports.renderSignupForm = (req, res) => {
 module.exports.postingSignupForm = async (req, res, next) => {
   try {
     let { name, username, department, profileUrl, gender, password } = req.body;
-    // Prefer uploaded file; fallback to profileUrl if provided
-    let profilePic;
+    // Prefer uploaded file; fallback to profileUrl if provided.
+    // If none provided, store an empty URL — view will choose gender-based
+    // fallback at render time.
+    let profilePic = { url: "" };
     if (req.file) {
       profilePic = { url: req.file.path, filename: req.file.filename };
     } else if (profileUrl && profileUrl.trim() !== "") {
@@ -137,16 +139,22 @@ module.exports.deleteUser = async (req, res) => {
   if (user) {
     const pic = user.profilePic;
     const picFilename = pic && pic.filename ? pic.filename : null;
-    const isDefault = pic === DEFAULT_MALE_PIC || pic === DEFAULT_FEMALE_PIC;
+    const picUrl =
+      pic && (pic.url ? pic.url : typeof pic === "string" ? pic : null);
     if (picFilename) {
       try {
         await cloudConfig.cloudinary.uploader.destroy(picFilename);
       } catch (err) {
         console.error("Cloudinary deletion error:", err);
       }
-    } else if (!picFilename && !isDefault && typeof pic === "string") {
+    } else if (
+      !picFilename &&
+      picUrl &&
+      typeof picUrl === "string" &&
+      picUrl.includes("/upload/")
+    ) {
       try {
-        const match = pic.match(/\/v\d+\/(.+)\.[a-zA-Z]+$/);
+        const match = picUrl.match(/\/v\d+\/(.+)\.[a-zA-Z]+$/);
         if (match && match[1]) {
           const publicId = match[1];
           await cloudConfig.cloudinary.uploader.destroy(publicId);
@@ -189,8 +197,6 @@ module.exports.updateUser = async (req, res) => {
   const prevPicUrl =
     prevPic &&
     (prevPic.url ? prevPic.url : typeof prevPic === "string" ? prevPic : null);
-  const prevIsDefault =
-    prevPicUrl === DEFAULT_MALE_PIC || prevPicUrl === DEFAULT_FEMALE_PIC;
 
   async function tryDeletePrevious() {
     if (prevFilename) {
@@ -201,9 +207,9 @@ module.exports.updateUser = async (req, res) => {
       }
     } else if (
       !prevFilename &&
-      !prevIsDefault &&
       typeof prevPicUrl === "string" &&
-      prevPicUrl
+      prevPicUrl &&
+      prevPicUrl.includes("/upload/")
     ) {
       try {
         const match = prevPicUrl.match(/\/v\d+\/(.+)\.[a-zA-Z]+$/);
@@ -222,7 +228,9 @@ module.exports.updateUser = async (req, res) => {
     user.profilePic = { url: req.file.path, filename: req.file.filename };
   } else {
     await tryDeletePrevious();
-    user.profilePic = { url: getDefaultPic(targetGender) };
+    // No uploaded image -> store empty URL. The view will select a gender-based
+    // fallback image from the public assets folder when rendering.
+    user.profilePic = { url: "" };
   }
   if (name) user.name = name;
   if (department) user.department = department;

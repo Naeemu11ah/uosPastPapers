@@ -14,16 +14,10 @@
         class="border border-secondary rounded-4 position-relative p-2 text-center"
         style="width: 250px"
       >
-        <img
-          src="<%= teacher.profilePic %>"
-          style="
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 50%;
-          "
-          alt="teacher image"
-        />
+        <img src="<% if (teacher.gender === "male" ) {%> /assets/male_pic.jpg <%
+        } else { %> /assets/female_pic.jpg <% } %>" style=" width: 100px;
+        height: 100px; object-fit: cover; border-radius: 50%; " alt="teacher
+        image" />
         <div class="card-body mt-1 text-center">
           <span class="me-2">
             <b>
