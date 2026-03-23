@@ -121,6 +121,24 @@ module.exports.showUserProfile = async (req, res) => {
     }
   }
 
+  // Compute participant counts (teachers, subjects, images)
+  const participantTeacherCount = await Teacher.countDocuments({ participant: id });
+  const participantSubjectCount = await Subject.countDocuments({ participant: id });
+  const participantPaperCount = papers.length;
+  const participantContributionTotal =
+    participantTeacherCount + participantSubjectCount + participantPaperCount;
+
+  // Compute global totals across the site
+  const totalTeachers = await Teacher.countDocuments();
+  const totalSubjects = await Subject.countDocuments();
+  const totalPapers = await Image.countDocuments();
+  const globalTotal = totalTeachers + totalSubjects + totalPapers;
+
+  const contributionPercent =
+    globalTotal && globalTotal > 0
+      ? Math.round((participantContributionTotal / globalTotal) * 100)
+      : 0;
+
   res.render("users/userProfile.ejs", {
     user,
     teachers,
@@ -128,6 +146,14 @@ module.exports.showUserProfile = async (req, res) => {
     papers,
     imagesBySubject,
     paperSubjects,
+    // Keep the raw totals available if needed in the view
+    totalTeachers,
+    totalSubjects,
+    totalPapers,
+    participantTeacherCount,
+    participantSubjectCount,
+    participantPaperCount,
+    contributionPercent,
     title: `${user.name} Profile – UOS Past Papers`,
     metaDescription: `View ${user.name}'s contributed papers and profile information.`,
   });

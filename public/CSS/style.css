@@ -34,17 +34,6 @@ nav {
   font-size: 14px;
 }
 
-.card-img {
-  width: 100% !important;
-  height: 200px !important;
-  padding: 0 !important;
-  border-radius: 10px !important;
-  opacity: 1;
-}
-.card-img:hover {
-  opacity: 0.8;
-}
-
 /* offcanvas css */
 @media (max-width: 780px) {
   .offcanvas.offcanvas-end {

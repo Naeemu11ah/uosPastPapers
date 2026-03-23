@@ -1,12 +1,19 @@
 <% layout("/layout/boilerplate") %>
 <body>
   <!-- participant profile -->
-  <h2>Participant <span style="color: red">Profile</span></h2>
+  <h2>Participant <span class="text-danger">Profile</span></h2>
   <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
     <div>
       <img
-        src="<%= user.profilePic && user.profilePic.url ? user.profilePic.url : (typeof user.profilePic === 'string' ? user.profilePic : '') %>"
+        src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (typeof user.profilePic === 'string' && user.profilePic.trim() ? user.profilePic : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg')) %>"
         class="card-img-top card-img"
+        style="
+          width: 200px;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 50%;
+          margin-bottom: 10px;
+        "
         alt="participant image"
       />
       <div class="card-body text-center">
@@ -24,7 +31,11 @@
   </div>
   <hr />
   <!-- participant contributions -->
-  <h3>Participant <span style="color: red">Contributions</span></h3>
+  <h3>
+    Participant
+    <span class="text-danger">Contributions </span>
+    <sup style="color: red"><%= contributionPercent %>%</sup>
+  </h3>
   <div
     class="d-flex justify-content-center align-content-center gap-2 mb-4 mt-3"
   >
