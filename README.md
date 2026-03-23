@@ -1,38 +1,24 @@
 # UOS Past Papers
 
-A web application built with Node.js, Express, EJS, and MongoDB to allow students to browse, upload and manage past exam papers for University of swat (UOS). The project provides user authentication, subject and teacher listings, image handling via Cloudinary, and a clean Bootstrap-based front end.
+A concise full-stack Express.js app to browse, upload, and manage University past exam papers.
 
-## 🚀 Features
+Key features:
 
-- User registration/login with Passport.js
-- Admin role for approving content
-- Searchable subjects, teachers, and paper images
-- File uploads and Cloudinary integration
-- Responsive design using Bootstrap 5
+- Teachers → Subjects → Papers browsing flow.
+- Image viewer with zoom, download, and multi-page navigation.
+- Search across papers, subjects, and images.
+- Full CRUD for authorized users (add/edit/delete teachers, subjects, papers, users).
+- Users can edit or delete their content within 30 hours; afterwards admin approval is required.
+- Admin role: manage users, teachers, subjects, and papers.
+- Public pages: Home, Course, Donations, About, Participants (click a participant to view their profile and uploads).
+- Responsive UI with mobile/tablet support and dark/light modes.
+- Authentication: login and registration with role-based access control (required to add or modify content).
 
-## 🛠️ Setup & Installation
+Quick start:
 
-1. Clone the repository:
-2. Install dependencies:
+1. Install dependencies: `npm install`
+2. Add environment variables (session secret, Cloudinary keys, MongoDB URI).
+3. Start the app: `npm start`
+4. Open http://localhost:3000
 
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file with the following environment variables:
-
-   ```env
-   MY_SECRET=yourSessionSecret
-   CLOUD_NAME=cloudinaryName
-   API_KEY=cloudinaryApiKey
-   API_SECRET=cloudinaryApiSecret
-   MONGODB_ATLAS_URL=<optional MongoDB connection string>
-   ```
-
-4. Run the development server:
-
-   ```bash
-   npm start
-   ```
-
-5. Open `http://localhost:3000` in your browser.
+Tech: Express.js, EJS, MongoDB, Cloudinary, Passport.js (auth)
