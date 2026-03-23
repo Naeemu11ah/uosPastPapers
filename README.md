@@ -19,6 +19,6 @@ Quick start:
 1. Install dependencies: `npm install`
 2. Add environment variables (session secret, Cloudinary keys, MongoDB URI).
 3. Start the app: `npm start`
-4. Open http://localhost:3000
+4. Open port 3000 on localhost
 
 Tech: Express.js, EJS, MongoDB, Cloudinary, Passport.js (auth)
