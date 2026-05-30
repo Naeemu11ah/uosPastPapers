@@ -22,3 +22,7 @@ Quick start:
 4. Open port 3000 on localhost
 
 Tech: Express.js, EJS, MongoDB, Cloudinary, Passport.js (auth)
+
+## live link
+
+[watch video demo](https://www.linkedin.com/posts/naeemullah-%7E-081059352_ous-past-papers-my-second-major-project-ugcPost-7441709504129449984-rNK-/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFftsiEB4tZusIFGExXzwDNsmOyFmnG3S1s)
