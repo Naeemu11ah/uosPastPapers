@@ -8,6 +8,7 @@ const { storage } = require("../cloudConfig");
 const { isUserLoggedIn, checkEditPermission } = require("../utils/middlewares");
 const Image = require("../models/Image");
 const validateImage = require("../utils/validateImage");
+const mongoose = require("mongoose");
 let cloudinary;
 try {
   const cfg = require("../cloudConfig");
@@ -196,6 +197,101 @@ router.post(
       ? `/subject/${teacher}/images?subjectId=${subject}`
       : `/teacher/${teacher}`;
     res.redirect(redirectUrl);
+  }),
+);
+
+router.get(
+  "/:id/download/:page",
+  asyncWrap(async (req, res) => {
+    const { id } = req.params;
+    const page = Number(req.params.page);
+    if (
+      !mongoose.Types.ObjectId.isValid(id) ||
+      !Number.isInteger(page) ||
+      page < 1
+    ) {
+      return res.status(404).send("Paper page not found.");
+    }
+
+    const paper = await Image.findById(id);
+    const image = paper && paper.images[page - 1];
+    if (!image || !image.filename || !image.url) {
+      return res.status(404).send("Paper page not found.");
+    }
+
+    const versionMatch = image.url.match(/\/upload\/(?:[^/]+\/)*v(\d+)\//);
+    const urlOptions = {
+      secure: true,
+      force_version: false,
+      format: "jpg",
+      transformation: [
+        {
+          overlay: {
+            public_id: "My Brand/UOS_Past_Papers_Academic_Logo_rllfkx",
+            format: "png",
+          },
+          crop: "scale",
+          width: "0.18",
+          flags: "relative",
+          opacity: 75,
+        },
+        {
+          flags: "layer_apply",
+          gravity: "south_east",
+          x: 18,
+          y: 18,
+        },
+        { quality: "auto:best" },
+      ],
+    };
+    if (versionMatch) {
+      urlOptions.version = Number(versionMatch[1]);
+    }
+
+    let transformedUrl;
+    try {
+      transformedUrl = cloudinary.url(image.filename, urlOptions);
+    } catch (err) {
+      console.error("Could not build Cloudinary watermark URL:", err);
+      return res
+        .status(502)
+        .send("The watermarked paper could not be generated. Please try again.");
+    }
+
+    let response;
+    try {
+      response = await fetch(transformedUrl);
+    } catch (err) {
+      console.error("Cloudinary watermarked download request failed:", err);
+      return res
+        .status(502)
+        .send("The watermarked paper could not be downloaded. Please try again.");
+    }
+
+    const contentType = response.headers.get("content-type");
+    if (!response.ok || !contentType || !contentType.startsWith("image/")) {
+      console.error(
+        `Cloudinary returned an invalid watermarked image response (${response.status}) for paper ${id}, page ${page}.`,
+      );
+      return res
+        .status(502)
+        .send("The watermarked paper could not be generated. Please try again.");
+    }
+
+    const filename = `UOS-Past-Papers-${paper.examType}-${paper.year}-semester-${paper.semester}-page-${page}.jpg`;
+    let imageBuffer;
+    try {
+      imageBuffer = Buffer.from(await response.arrayBuffer());
+    } catch (err) {
+      console.error("Cloudinary watermarked download response failed:", err);
+      return res
+        .status(502)
+        .send("The watermarked paper could not be downloaded. Please try again.");
+    }
+    res.setHeader("Content-Type", "image/jpeg");
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    res.setHeader("Cache-Control", "private, no-store");
+    res.send(imageBuffer);
   }),
 );
 

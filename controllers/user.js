@@ -3,6 +3,22 @@ const Teacher = require("../models/Teacher");
 const Subject = require("../models/Subject");
 const Image = require("../models/Image");
 const cloudConfig = require("../cloudConfig");
+
+const getProfilePicturePublicId = (profilePic) => {
+  if (!profilePic) return null;
+  if (typeof profilePic === "object" && profilePic.filename) {
+    return profilePic.filename;
+  }
+
+  const url =
+    typeof profilePic === "string" ? profilePic : profilePic.url;
+  if (typeof url !== "string" || !url.includes("res.cloudinary.com/")) {
+    return null;
+  }
+
+  const match = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[^/.?]+(?:\?.*)?$/);
+  return match ? match[1] : null;
+};
 // const DEFAULT_MALE_PIC =
 //   "https://res.cloudinary.com/durkwcjdo/image/upload/v1773388648/assets/g8vziv6thar7b1znvkuq.jpg";
 // const DEFAULT_FEMALE_PIC =
@@ -31,7 +47,7 @@ module.exports.postingSignupForm = async (req, res, next) => {
       profilePic = { url: profileUrl.trim() };
     }
     // Auto-set role to admin for specific username
-    const role = username === "adminNaeem@993" ? "admin" : "user";
+    const role = username === "adminNaeem993" ? "admin" : "user";
     let newUser = new User({
       name,
       username,
@@ -77,11 +93,11 @@ module.exports.logout = (req, res, next) => {
 };
 
 module.exports.listUsers = async (req, res) => {
-  const adminUsers = await User.find({ role: "admin" });
-  const allUsers = await User.find({ role: { $ne: "admin" } });
+  const allUsers = await User.find({
+    role: { $in: ["user", "admin"] },
+  }).sort({ name: 1 });
   res.render("users/allUsers.ejs", {
     allUsers,
-    adminUsers,
     title: "Contributors – UOS Past Papers",
     metaDescription:
       "Browse all users and contributors who have uploaded past papers.",
@@ -89,7 +105,7 @@ module.exports.listUsers = async (req, res) => {
 };
 
 module.exports.showUserProfile = async (req, res) => {
-  const { id } = req.params;
+  const id = req.params.id || req.user._id;
   const user = await User.findById(id);
   const teachers = await Teacher.find({ participant: id }).sort({ name: 1 });
   const subjects = await Subject.find({ participant: id })
@@ -122,8 +138,12 @@ module.exports.showUserProfile = async (req, res) => {
   }
 
   // Compute participant counts (teachers, subjects, images)
-  const participantTeacherCount = await Teacher.countDocuments({ participant: id });
-  const participantSubjectCount = await Subject.countDocuments({ participant: id });
+  const participantTeacherCount = await Teacher.countDocuments({
+    participant: id,
+  });
+  const participantSubjectCount = await Subject.countDocuments({
+    participant: id,
+  });
   const participantPaperCount = papers.length;
   const participantContributionTotal =
     participantTeacherCount + participantSubjectCount + participantPaperCount;
@@ -141,6 +161,9 @@ module.exports.showUserProfile = async (req, res) => {
 
   res.render("users/userProfile.ejs", {
     user,
+    isOwnProfile: Boolean(
+      req.user && String(req.user._id) === String(user._id),
+    ),
     teachers,
     subjects,
     papers,
@@ -157,6 +180,57 @@ module.exports.showUserProfile = async (req, res) => {
     title: `${user.name} Profile – UOS Past Papers`,
     metaDescription: `View ${user.name}'s contributed papers and profile information.`,
   });
+};
+
+module.exports.renderEditProfileName = (req, res) => {
+  res.render("users/editProfileName.ejs", {
+    user: req.user,
+    title: "Edit Name – UOS Past Papers",
+    metaDescription: "Update the name shown on your profile.",
+  });
+};
+
+module.exports.updateProfileName = async (req, res) => {
+  const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+  if (!name || name.length > 40) {
+    req.flash("error", "Name must be between 1 and 40 characters.");
+    return res.redirect("/profile/name/edit");
+  }
+
+  const user = await User.findById(req.user._id);
+  if (!user) {
+    req.flash("error", "User does not exist!");
+    return res.redirect("/profile");
+  }
+
+  user.name = name;
+  await user.save();
+  req.flash("success", "Your name has been updated.");
+  res.redirect("/profile");
+};
+
+module.exports.updateProfilePicture = async (req, res) => {
+  if (!req.file) {
+    req.flash("error", "Please choose an image to upload.");
+    return res.redirect("/profile");
+  }
+
+  const user = await User.findById(req.user._id);
+  if (!user) {
+    req.flash("error", "User does not exist!");
+    return res.redirect("/profile");
+  }
+
+  const previousPublicId = getProfilePicturePublicId(user.profilePic);
+  user.profilePic = { url: req.file.path, filename: req.file.filename };
+  await user.save();
+
+  if (previousPublicId && previousPublicId !== req.file.filename) {
+    await cloudConfig.cloudinary.uploader.destroy(previousPublicId);
+  }
+
+  req.flash("success", "Your profile picture has been updated.");
+  res.redirect("/profile");
 };
 
 module.exports.deleteUser = async (req, res) => {
@@ -218,46 +292,45 @@ module.exports.updateUser = async (req, res) => {
   }
   const targetGender = gender || user.gender;
 
-  const prevPic = user.profilePic;
-  const prevFilename = prevPic && prevPic.filename ? prevPic.filename : null;
-  const prevPicUrl =
-    prevPic &&
-    (prevPic.url ? prevPic.url : typeof prevPic === "string" ? prevPic : null);
-
-  async function tryDeletePrevious() {
-    if (prevFilename) {
-      try {
-        await cloudConfig.cloudinary.uploader.destroy(prevFilename);
-      } catch (err) {
-        console.error("Cloudinary deletion error:", err);
-      }
-    } else if (
-      !prevFilename &&
-      typeof prevPicUrl === "string" &&
-      prevPicUrl &&
-      prevPicUrl.includes("/upload/")
-    ) {
-      try {
-        const match = prevPicUrl.match(/\/v\d+\/(.+)\.[a-zA-Z]+$/);
-        if (match && match[1]) {
-          const publicId = match[1];
-          await cloudConfig.cloudinary.uploader.destroy(publicId);
-        }
-      } catch (err) {
-        console.error("Cloudinary deletion (url parse) error:", err);
-      }
-    }
-  }
-
-  if (req.file) {
-    await tryDeletePrevious();
-    user.profilePic = { url: req.file.path, filename: req.file.filename };
-  } else {
-    await tryDeletePrevious();
-    // No uploaded image -> store empty URL. The view will select a gender-based
-    // fallback image from the public assets folder when rendering.
-    user.profilePic = { url: "" };
-  }
+  // Profile pictures are set during signup and cannot be changed while editing.
+  // const prevPic = user.profilePic;
+  // const prevFilename = prevPic && prevPic.filename ? prevPic.filename : null;
+  // const prevPicUrl =
+  //   prevPic &&
+  //   (prevPic.url ? prevPic.url : typeof prevPic === "string" ? prevPic : null);
+  //
+  // async function tryDeletePrevious() {
+  //   if (prevFilename) {
+  //     try {
+  //       await cloudConfig.cloudinary.uploader.destroy(prevFilename);
+  //     } catch (err) {
+  //       console.error("Cloudinary deletion error:", err);
+  //     }
+  //   } else if (
+  //     !prevFilename &&
+  //     typeof prevPicUrl === "string" &&
+  //     prevPicUrl &&
+  //     prevPicUrl.includes("/upload/")
+  //   ) {
+  //     try {
+  //       const match = prevPicUrl.match(/\/v\d+\/(.+)\.[a-zA-Z]+$/);
+  //       if (match && match[1]) {
+  //         const publicId = match[1];
+  //         await cloudConfig.cloudinary.uploader.destroy(publicId);
+  //       }
+  //     } catch (err) {
+  //       console.error("Cloudinary deletion (url parse) error:", err);
+  //     }
+  //   }
+  // }
+  //
+  // if (req.file) {
+  //   await tryDeletePrevious();
+  //   user.profilePic = { url: req.file.path, filename: req.file.filename };
+  // } else {
+  //   await tryDeletePrevious();
+  //   user.profilePic = { url: "" };
+  // }
   if (name) user.name = name;
   if (department) user.department = department;
   if (username) user.username = username;

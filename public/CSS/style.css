@@ -139,6 +139,56 @@ footer {
   border-bottom: 2px solid red !important;
 }
 
+.profile-picture-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-picture {
+  width: 200px !important;
+  height: 200px !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  margin-bottom: 10px;
+  border: 2px solid brown;
+}
+
+.profile-edit-button {
+  /* display: inline-flex;
+  align-items: center;
+  justify-content: center; */
+  /* width: 30px;
+  height: 30px;
+  border: 1px solid #dee2e6;
+  border-radius: 50%; */
+  /* background: #fff; */
+  color: red;
+  cursor: pointer;
+  /* line-height: 1; */
+  /* box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); */
+}
+
+.profile-edit-button:hover,
+.profile-edit-button:focus-visible {
+  /* background: #f1f1f1; */
+  color: #fe424d;
+}
+
+.profile-picture-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+.profile-name-edit {
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  font-size: 0.75rem;
+  /* vertical-align: middle; */
+}
+
 .policy-container {
   max-width: 900px;
   margin: 32px auto;

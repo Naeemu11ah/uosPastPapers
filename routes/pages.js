@@ -280,26 +280,26 @@ router.get(
 );
 
 // getting course page
-router.get(
-  "/course",
-  asyncWrap(async (req, res) => {
-    res.render("pages/course", {
-      title: "Courses – UOS Past Papers",
-      metaDescription: "Browse courses and their past papers.",
-    });
-  }),
-);
+// router.get(
+//   "/course",
+//   asyncWrap(async (req, res) => {
+//     res.render("pages/course", {
+//       title: "Courses – UOS Past Papers",
+//       metaDescription: "Browse courses and their past papers.",
+//     });
+//   }),
+// );
 
 // getting contribute page
-router.get(
-  "/contribute",
-  asyncWrap(async (req, res) => {
-    res.render("pages/contribute", {
-      title: "Contribute – UOS Past Papers",
-      metaDescription:
-        "Help us build the UOS Past Papers database by contributing.",
-    });
-  }),
-);
+// router.get(
+//   "/contribute",
+//   asyncWrap(async (req, res) => {
+//     res.render("pages/contribute", {
+//       title: "Contribute – UOS Past Papers",
+//       metaDescription:
+//         "Help us build the UOS Past Papers database by contributing.",
+//     });
+//   }),
+// );
 
 module.exports = router;

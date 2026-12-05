@@ -4,8 +4,15 @@ currentPath.startsWith(prefix) ? "active" : ""; } %>
 
 <nav class="navbar navbar-expand-md bg-body-tertiary sticky-top">
   <div class="container-fluid position-relative">
-    <a class="navbar-brand" href="/teacher"
-      ><i class="fa-solid fa-file-lines"></i><b>Papers</b></a
+    <a class="" href="/teacher"
+      >
+      <img
+        src="/assets/logo.png"
+        alt="UOS Past Papers Logo"
+        width="120"
+        height="50"
+        class="d-inline-block align-text-top"
+    ><b></b></a
     >
     <button
       class="navbar-toggler"
@@ -22,19 +29,24 @@ currentPath.startsWith(prefix) ? "active" : ""; } %>
         <a class="nav-link d-inline <%= isActive('/teacher') %>" href="/teacher"
           >Home</a
         >
-        <a class="nav-link d-inline <%= isActive('/course') %>" href="/course"
+        <!-- <a class="nav-link d-inline <%= isActive('/course') %>" href="/course"
           >Course</a
         >
         <a
           class="nav-link d-inline <%= isActive('/contribute') %>"
           href="/contribute"
           >Contribute</a
-        >
+        > -->
         <a class="nav-link d-inline <%= isActive('/user') %>" href="/user"
           >Participants</a
         >
         <a class="nav-link d-inline <%= isActive('/about') %>" href="/about"
           >About</a
+        >
+        <a
+          class="nav-link d-inline <%= isActive('/profile') %>"
+          href="/profile"
+          >Profile</a
         >
       </div>
     </div>
@@ -52,11 +64,15 @@ currentPath.startsWith(prefix) ? "active" : ""; } %>
           </button>
 
           <% if (currentUser) { %> <% if (isAdminUser) { %>
-          <a class="nav-link <%= isActive('/signup') %>" href="/signup">Create account</a>
+          <a class="nav-link <%= isActive('/signup') %>" href="/signup"
+            >Create account</a
+          >
           <%}%>
           <a class="nav-link fw-bold text-danger" href="/logout"> Logout </a>
           <% } %> <% if (!currentUser) { %>
-          <a class="nav-link <%= isActive('/login') %>" href="/login"><b>Login</b></a>
+          <a class="nav-link <%= isActive('/login') %>" href="/login"
+            ><b>Login</b></a
+          >
           <% } %>
         </div>
       </div>

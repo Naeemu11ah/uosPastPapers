@@ -25,16 +25,22 @@
         ><i class="fa-solid fa-house offcanvasIcon"></i> Home</a
       >
       <a
+        href="/profile"
+        class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/profile') ? 'active' : '' %>"
+        ><i class="fa-solid fa-user offcanvasIcon"></i> Profile</a
+      >
+
+      <!-- <a
         href="/course"
         class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/course') ? 'active' : '' %>"
         ><i class="fa-solid fa-book offcanvasIcon"></i> Course</a
-      >
-      <a
+      > -->
+      <!-- <a
         href="/contribute"
         class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/contribute') ? 'active' : '' %>"
         ><i class="fa-solid fa-hand-holding-heart offcanvasIcon"></i>
         Contribute</a
-      >
+      > -->
       <a
         href="/user"
         class="list-group-item list-group-item-action offcanvas_anchorTags <%= currentPath && currentPath.startsWith('/user') ? 'active' : '' %>"

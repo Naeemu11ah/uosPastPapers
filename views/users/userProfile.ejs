@@ -1,21 +1,40 @@
 <% layout("/layout/boilerplate") %>
 <body>
   <!-- participant profile -->
-  <h2>Participant <span class="text-danger">Profile</span></h2>
+  <!-- <h2>Participant <span class="text-danger">Profile</span></h2> -->
   <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
     <div>
-      <img
-        src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (typeof user.profilePic === 'string' && user.profilePic.trim() ? user.profilePic : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg')) %>"
-        class="card-img-top card-img"
-        style="
-          width: 200px;
-          height: 200px;
-          object-fit: cover;
-          border-radius: 50%;
-          margin-bottom: 10px;
-        "
-        alt="participant image"
-      />
+      <div class="profile-picture-wrapper">
+        <% if (isOwnProfile) { %>
+        <span
+          class="profile-edit-button profile-picture-edit"
+          role="button"
+          tabindex="0"
+          aria-label="Change profile picture"
+          title="Change profile picture"
+          id="profile-picture-edit"
+        ><i class="fa-solid fa-pencil" aria-hidden="true"></i></span>
+        <form
+          id="profile-picture-form"
+          action="/profile/picture"
+          method="post"
+          enctype="multipart/form-data"
+          class="d-none"
+        >
+          <input
+            type="file"
+            name="profilePic"
+            id="profile-picture-input"
+            accept="image/png,image/jpeg"
+          />
+        </form>
+        <% } %>
+        <img
+          src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (typeof user.profilePic === 'string' && user.profilePic.trim() ? user.profilePic : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg')) %>"
+          class="card-img-top card-img profile-picture"
+          alt="participant image"
+        />
+      </div>
       <div class="card-body text-center">
         <b>
           <p>
@@ -23,6 +42,16 @@
             <span style="color: red">Mr. </span> <% } else {%>
             <span style="color: red">Ms. </span>
             <% } %> <%= capitalize(user.name) %>
+            <% if (isOwnProfile) { %>
+            <span
+              class="profile-edit-button profile-name-edit"
+              role="link"
+              tabindex="0"
+              aria-label="Edit your name"
+              title="Edit your name"
+              data-edit-name-url="/profile/name/edit"
+            ><i class="fa-solid fa-pencil" aria-hidden="true"></i></span>
+            <% } %>
           </p></b
         >
         <p><%= capitalize(user.department)%></p>
@@ -286,7 +315,9 @@
         <button
           type="button"
           class="btn btn-danger mt-2 w-100 download-btn"
-          data-images="<%= encodeURIComponent(JSON.stringify(validImgs)) %>"
+          data-download-url="/image/<%= image._id %>/download"
+          data-page-count="<%= validImgs.length %>"
+          data-download-name="UOS-Past-Papers-<%= image.examType %>-<%= image.year %>-semester-<%= image.semester %>"
         >
           Download paper
         </button>
@@ -297,6 +328,37 @@
   </div>
 </body>
 <script>
+  const profilePictureEdit = document.getElementById("profile-picture-edit");
+  const profilePictureInput = document.getElementById("profile-picture-input");
+  const profilePictureForm = document.getElementById("profile-picture-form");
+  if (profilePictureEdit && profilePictureInput && profilePictureForm) {
+    const openProfilePicturePicker = () => profilePictureInput.click();
+    profilePictureEdit.addEventListener("click", openProfilePicturePicker);
+    profilePictureEdit.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProfilePicturePicker();
+      }
+    });
+    profilePictureInput.addEventListener("change", () => {
+      if (profilePictureInput.files.length) profilePictureForm.submit();
+    });
+  }
+
+  const profileNameEdit = document.querySelector(".profile-name-edit");
+  if (profileNameEdit) {
+    const openNameEditor = () => {
+      window.location.href = profileNameEdit.dataset.editNameUrl;
+    };
+    profileNameEdit.addEventListener("click", openNameEditor);
+    profileNameEdit.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openNameEditor();
+      }
+    });
+  }
+
   function showTab(tabId, btn) {
     const tabs = document.querySelectorAll(".tab");
     tabs.forEach((tab) => {

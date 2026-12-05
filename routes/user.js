@@ -25,6 +25,30 @@ const upload = multer({ storage: profileStorage });
 // get list of contributors and admins
 router.get("/user", asyncWrap(controllersUser.listUsers));
 
+// show the logged-in user's profile
+router.get(
+  "/profile",
+  isUserLoggedIn,
+  asyncWrap(controllersUser.showUserProfile),
+);
+
+router.get(
+  "/profile/name/edit",
+  isUserLoggedIn,
+  asyncWrap(controllersUser.renderEditProfileName),
+);
+router.post(
+  "/profile/name",
+  isUserLoggedIn,
+  asyncWrap(controllersUser.updateProfileName),
+);
+router.post(
+  "/profile/picture",
+  isUserLoggedIn,
+  upload.single("profilePic"),
+  asyncWrap(controllersUser.updateProfilePicture),
+);
+
 // show individual user profile
 router.get("/user/:id", asyncWrap(controllersUser.showUserProfile));
 
@@ -48,7 +72,8 @@ router.patch(
   isUserLoggedIn,
   isAdmin,
   validateUserEdit,
-  upload.single("profilePic"),
+  // Profile picture uploads are allowed only during signup.
+  // upload.single("profilePic"),
   asyncWrap(controllersUser.updateUser),
 );
 

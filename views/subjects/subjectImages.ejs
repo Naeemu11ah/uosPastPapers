@@ -187,7 +187,9 @@
       <button
         type="button"
         class="btn btn-danger mt-2 w-100 download-btn"
-        data-images="<%= encodeURIComponent(JSON.stringify(validImgs)) %>"
+        data-download-url="/image/<%= image._id %>/download"
+        data-page-count="<%= validImgs.length %>"
+        data-download-name="UOS-Past-Papers-<%= image.examType %>-<%= image.year %>-semester-<%= image.semester %>"
       >
         Download paper
       </button>
@@ -304,65 +306,6 @@
   </div>
 </body>
 <script>
-  // downloading paper
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest(".download-btn");
-    if (!btn) return;
-    const imgsData = btn.getAttribute("data-images");
-    if (!imgsData) return;
-    let decoded = imgsData;
-    try {
-      decoded = decodeURIComponent(imgsData);
-    } catch (err) {
-      // ignore, use raw
-    }
-    let urls;
-    try {
-      urls = JSON.parse(decoded);
-    } catch (parseErr) {
-      console.error("Failed to parse images data", parseErr, decoded);
-      return;
-    }
-    (async function () {
-      // filter out empty or invalid entries
-      urls = (urls || []).filter(
-        (u) => typeof u === "string" && u.trim() !== "",
-      );
-      if (urls.length === 0) return;
-      for (let i = 0; i < urls.length; i++) {
-        const url = urls[i];
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error("Fetch failed: " + res.status);
-          const blob = await res.blob();
-          const a = document.createElement("a");
-          const ext = url.split(".").pop().split(/[#?]/)[0] || "jpg";
-          const filename =
-            "paper" + (urls.length > 1 ? "-" + (i + 1) : "") + "." + ext;
-          a.href = URL.createObjectURL(blob);
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-        } catch (err) {
-          console.error("Download failed for", url, err);
-          // fallback: open in new tab (useful for CORS-hosted images)
-          try {
-            const a = document.createElement("a");
-            a.href = url;
-            a.target = "_blank";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          } catch (e) {
-            console.error("Fallback open failed for", url, e);
-          }
-        }
-      }
-    })();
-  });
-
   // Delete confirmation handling
   document.addEventListener("click", function (e) {
     const delBtn = e.target.closest(".delete-btn");

@@ -6,6 +6,8 @@ Key features:
 
 - Teachers → Subjects → Papers browsing flow.
 - Image viewer with zoom, download, and multi-page navigation.
+- Paper downloads include a dynamically applied UOS watermark; images viewed on
+  the site remain original.
 - Search across papers, subjects, and images.
 - Full CRUD for authorized users (add/edit/delete teachers, subjects, papers, users).
 - Users can edit or delete their content within 30 hours; afterwards admin approval is required.

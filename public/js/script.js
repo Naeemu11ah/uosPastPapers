@@ -6,6 +6,54 @@
     if (overlay) overlay.classList.remove("d-none");
   }
 
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".download-btn");
+    if (!button || button.disabled) return;
+
+    const pageCount = Number(button.dataset.pageCount);
+    const downloadUrl = button.dataset.downloadUrl;
+    if (!downloadUrl || !Number.isInteger(pageCount) || pageCount < 1) {
+      window.alert("This paper is not available for download.");
+      return;
+    }
+
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing download...";
+    try {
+      for (let page = 1; page <= pageCount; page++) {
+        const response = await fetch(`${downloadUrl}/${page}`);
+        if (!response.ok) {
+          throw new Error(
+            `Download failed (${response.status}). Please try again.`,
+          );
+        }
+
+        const blob = await response.blob();
+        if (!blob.type.startsWith("image/")) {
+          throw new Error("The watermarked paper could not be downloaded.");
+        }
+
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = `${button.dataset.downloadName}-page-${page}.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+      }
+    } catch (error) {
+      console.error("Watermarked paper download failed:", error);
+      window.alert(
+        error.message || "The watermarked paper could not be downloaded.",
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+
   const forms = document.querySelectorAll(".needs-validation");
   Array.from(forms).forEach((form) => {
     form.addEventListener(

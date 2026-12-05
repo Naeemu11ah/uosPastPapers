@@ -1,0 +1,28 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div style="width: 300px" class="border p-3 rounded-3">
+      <h2 class="mb-3">Edit <span style="color: red">name</span></h2>
+      <form action="/profile/name" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="name">Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="name"
+            name="name"
+            value="<%= user.name %>"
+            maxlength="40"
+            required
+            autofocus
+          />
+          <div class="invalid-feedback">Enter a name up to 40 characters.</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-danger flex-fill">Save</button>
+          <a href="/profile" class="btn btn-outline-secondary flex-fill">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>

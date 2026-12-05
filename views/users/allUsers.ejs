@@ -1,107 +1,8 @@
 <% layout("/layout/boilerplate") %>
 <body>
-  <!-- administrator -->
-  <h2>Administrator</h2>
-  <% if (adminUsers && adminUsers.length) { %>
-  <div
-    class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
-  >
-    <% for (let user of adminUsers) { %>
-    <div class="rounded-4 position-relative">
-      <a
-        href="/user/<%= user._id %>"
-        class="text-decoration-none text-black d-block"
-      >
-        <img
-          src="<%= (user.profilePic && user.profilePic.url && user.profilePic.url.trim()) ? user.profilePic.url : (user.gender === 'male' ? '/assets/male_pic.jpg' : '/assets/female_pic.jpg') %>"
-          class=""
-          style="
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 50%;
-          "
-          alt="participant's image"
-        />
-      </a>
-      <!--dropdown-->
-      <% if (isAdminUser) { %>
-      <div class="position-absolute top-0 end-0 m-2">
-        <div class="dropdown">
-          <button
-            class="btn btn-sm btn-link text-danger p-0"
-            type="button"
-            id="cardMenuBtn-<%= user._id %>"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            <i
-              class="fa-solid fa-ellipsis-vertical"
-              style="font-size: large"
-            ></i>
-          </button>
-          <ul
-            class="dropdown-menu dropdown-menu-end"
-            aria-labelledby="cardMenuBtn-<%= user._id %>"
-          >
-            <li>
-              <a class="dropdown-item" href="/user/<%= user._id %>/edit"
-                >Edit</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-      <% } %>
-    </div>
-    <div
-      class="d-flex flex-column align-items-center justify-content-center"
-      style="height: 200px"
-    >
-      <b> <%= capitalize(user.name) %> </b>
-      <p style="margin: 0"><%= capitalize(user.department)%> student</p>
-      <p style="margin: 0; font-size: 14px">MERN stack web developer</p>
-
-      <ul class="d-flex gap-3 list-unstyled mt-3">
-        <li>
-          <a
-            target="_blank"
-            href="https://www.linkedin.com/in/naeemullah-~-081059352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-            ><i class="fa-brands fa-linkedin text-secondary fs-5"></i
-          ></a>
-        </li>
-        <li>
-          <a target="_blank" href="https://github.com/Naeemu11ah">
-            <i class="fa-brands fa-github text-secondary fs-5"></i>
-          </a>
-        </li>
-        <li>
-          <a target="_blank" href="https://naeemullah-portfolio-7.netlify.app/">
-            <i class="fa-solid fa-briefcase text-secondary fs-5"></i>
-          </a>
-        </li>
-        <li>
-          <a
-            target="_blank"
-            href="https://www.tiktok.com/@syed.naeemullah.shah?_t=ZS-8va4NkSHwrS&_r=1"
-            ><i class="fa-brands fa-tiktok text-secondary fs-5"></i
-          ></a>
-        </li>
-      </ul>
-    </div>
-    <% } %>
-  </div>
-  <% }else{%>
-  <div class="outermostDiv">
-    <div style="color: red" class="subjectCard px-5">
-      Admin is not selected yet!
-    </div>
-  </div>
-  <% } %>
-  <hr />
   <% if(allUsers.length !== 0 ) {%>
   <!-- participants -->
-  <h2>Participants <sup style="color: red; font-size: 0.8em;"><%= allUsers.length %></sup></h2>
+  <h2>Participants</h2>
   <div
     class="d-flex gap-3 mt-3 flex-wrap justify-content-center align-content-center"
   >
@@ -133,6 +34,9 @@
               <span style="color: red">Ms. </span>
               <% } %> <%= capitalize(user.name) %>
             </b>
+            <% if (user.role === "admin") { %>
+            <span class="badge text-bg-danger ms-1">Admin</span>
+            <% } %>
           </div>
           <p><%= capitalize(user.department)%></p>
         </div>
@@ -215,10 +119,7 @@
       </ul>
 
       <h5 class="mt-3">Contact:</h5>
-      <p>
-        <b>Email:</b> nu234875@gmail.com<br />
-        <b> WhatsApp:</b> +92 3429611862
-      </p>
+      <p><b>Email:</b> nu234875@gmail.com<br /></p>
     </div>
   </div>
   <!-- Confirm delete modal -->
